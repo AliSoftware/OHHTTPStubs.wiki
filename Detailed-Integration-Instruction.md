@@ -23,3 +23,7 @@ This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefu
 * If you have had this bug of the erroneous path when adding the library, Xcode may have added a useless entry in the **"`Library Search Path`"** build setting too, which will contain the absolute path to your `DerivedData` subfolder. You should remove this entry too.
 
 Hopefully this bug will be fixed in a future version of Xcode4. In the meantime, fixing it this way ensure that the project implicit dependencies are detected correctly.
+
+---
+
+_Note that you may also drag the `.h` & `.m` files of `OHHTTPStubs` directly in your own project instead, instead of link with the static library, but this is generally cleaner to use a separate static library as it avoids messing with your own files specific to your application and makes any update of OHHTTPStubs easier too. Besides, it is the recommanded way in Xcode4, and workspaces are especially designed for this._
