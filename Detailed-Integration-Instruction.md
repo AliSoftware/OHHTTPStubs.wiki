@@ -18,7 +18,7 @@ This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefu
 * **Check the "Location" dropdown** menu in the File Inspector. If it is **not** referenced as **"Relative to Build Products"**:
   * Change the "Location" dropdown menu to **"Relative to Build Products"**
   * Check that its relative path is only composed of its name, and not some strange path containing a lot of "`../../..`" for example.
-  * If this is not the case, it may help to remove the library to the application project, ensuring that the "iOS Device" target platform is selected (in the menu at the top left of the project window), and only then add it again. _(Xcode seems to introduce this bug only when the current target platform is an iOS Simulator… ?!)_
+  * If this is not the case, it may help to remove the library to the application project, ensuring that the "iOS Device" target platform is selected (in the menu at the top left of the project window), and only then add it again _(as Xcode seems to introduce this bug only when the current target platform is an iOS Simulator… ?!)_.
   * If this still erroneously reference the library with a garbled path, you may have to edit the `project.pbxproj` file of your projet to fix it.
 * If you have had this bug of the erroneous path when adding the library, Xcode may have added a useless entry in the **"`Library Search Path`"** build setting too, which will contain the absolute path to your `DerivedData` subfolder. You should remove this entry too.
 
