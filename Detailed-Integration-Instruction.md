@@ -2,6 +2,7 @@
 
 1. Add the `OHHTTPStubs.xcodeproj` project to your application workspace, next to your application project
 2. Link `libOHHTTPStubs.a` with your application project:
+  * _Note: It is preferable to ensure that the target platform is currently set to "iOS Device" at that point, due to the Xcode bug described below that seems to appear mostly when any "iOS Simulator" target is selected._
   * Select your application project in the Project Navigator, then select your target in which you want to use `OHHTTPStubs`
      (for example your Tests target if you will only use `OHHTTPStubs`in your Unit Tests)
   * Go to the "Build Phase" tab and open the "Link Binary With Libraries" phase
@@ -14,11 +15,11 @@ Due to a bug in Xcode4, when linking with a library built by another project in 
 
 This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefully, it **can be easily fixed**.
 
-* In your **Project Navigator**, under your application project, select the `libOHHTTPStubs.a` file reference (that has been added when you added the library to "Link Binary With Libraries" build phase)
+* In your **Project Navigator**, under your application project, **select the `libOHHTTPStubs.a` file** reference (that has been added when you added the library to "Link Binary With Libraries" build phase)
 * **Check the "Location" dropdown** menu in the File Inspector. If it is **not** referenced as **"Relative to Build Products"**:
   * Change the "Location" dropdown menu to **"Relative to Build Products"**
-  * Check that its relative path is only composed of its name, and not some strange path containing a lot of "`../../..`" for example.
-  * If this is not the case, it may help to remove the library to the application project, ensuring that the "iOS Device" target platform is selected (in the menu at the top left of the project window), and only then add it again _(as Xcode seems to introduce this bug only when the current target platform is an iOS Simulator… ?!)_.
+  * Check that **its relative path is only composed of its name**, and not some strange path containing a lot of "`../../..`" for example.
+  * If this is not the case, it may help to remove the library from the application project, ensure that the "iOS Device" target platform is selected (in the menu at the top left of the project window), and only then add it again. In fact, it seems that Xcode have this path bug only when the current target platform is an iOS Simulator…
   * If this still erroneously references the library with a garbled path, you may have to edit the `project.pbxproj` file of your projet to fix it.
 * If you have had this bug of the erroneous path when adding the library, Xcode may have added a useless entry in the **"`Library Search Path`"** build setting too, which will contain the absolute path to your `DerivedData` subfolder. You should remove this entry too.
 
