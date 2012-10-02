@@ -1,4 +1,3 @@
-
 # To link your application with the libOHHTTPStubs static library:
 
 1. Add the `OHHTTPStubs.xcodeproj` project to your application workspace, next to your application project
@@ -16,8 +15,8 @@ Due to a bug in Xcode4, when linking with a library built by another project in 
 This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefully, it **can be easily fixed**.
 
 * In your **Project Navigator**, under your application project, select the `libOHHTTPStubs.a` file reference (that has been added when you added the library to "Link Binary With Libraries" build phase)
-* **Check the "Location" dropdown** menu in the File Inspector. If it is **not** referenced as **"`Relative to Build Products`"**:
-  * Change the "Location" dropdown menu to "Relative to Build Products"
+* **Check the "Location" dropdown** menu in the File Inspector. If it is **not** referenced as **"Relative to Build Products"**:
+  * Change the "Location" dropdown menu to **"Relative to Build Products"**
   * Check that its relative path is only composed of its name, and not some strange path containing a lot of "../../.." for example.
   * If this is not the case, it may help to remove the library to the application project, ensuring that the "iOS Device" target platform is selected, and only then add it again
   * If this still erroneously reference the library with a garbled path, you may have to edit the `project.pbxproj` file of your projet to fix it.
