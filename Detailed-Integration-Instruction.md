@@ -4,10 +4,15 @@
 2. Link `libOHHTTPStubs.a` with your application project:
   * _Note: It is preferable to ensure that the target platform is currently set to "iOS Device" at that point, due to the Xcode bug described below that seems to appear mostly when any "iOS Simulator" target is selected._
   * Select your application project in the Project Navigator, then select your target in which you want to use `OHHTTPStubs`
-     (for example your Tests target if you will only use `OHHTTPStubs`in your Unit Tests)
+     (for example your Tests target if you will only use `OHHTTPStubs` in your Unit Tests)
   * Go to the "Build Phase" tab and open the "Link Binary With Libraries" phase
   * Use the "+" button to add the `libOHHTTPStubs.a` library to the libraries linked with your project
 3. When you need to use `OHHTTPStubs` classes, import the headers using square brackets: `#import <OHHTTPStubs/OHHTTPStubs.h>`
+
+> **Important Note**: `OHHTTPStubs` is designed to be used **in test/debug code only**.
+**Don't link with it in production code when you compile your final application for the AppStore**.
+
+> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore. So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
 
 # Fixing Xcode4 "Relative to Build Products" bug
 
