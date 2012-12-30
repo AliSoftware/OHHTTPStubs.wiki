@@ -33,6 +33,6 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 * Added ARC support
 * Some fixes
 
-# [0.1.0}(https://github.com/AliSoftware/OHHTTPStubs/tree/0.1.0)
+# [0.1.0](https://github.com/AliSoftware/OHHTTPStubs/tree/0.1.0)
 
 * Initial version
