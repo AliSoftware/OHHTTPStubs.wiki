@@ -9,7 +9,8 @@
   * Use the "+" button to add the `libOHHTTPStubs.a` library to the libraries linked with your project
 3. When you need to use `OHHTTPStubs` classes, import the headers using square brackets: `#import <OHHTTPStubs/OHHTTPStubs.h>`
 
-> **Important Note**: `OHHTTPStubs` is designed to be used **in test/debug code only**.
+> ### **Important Note**
+`OHHTTPStubs` is designed to be used **in test/debug code only**.
 **Don't link with it in production code when you compile your final application for the AppStore**.
 
 > _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore. So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
