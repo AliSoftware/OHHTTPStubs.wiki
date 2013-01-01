@@ -2,7 +2,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 
 ## [1.1.0](https://github.com/AliSoftware/OHHTTPStubs/tree/1.1.0)
 
-* Added new API `shouldStubRequest:withRequestHandler:` to avoid useless building of stubbed response
+* Added new API `shouldStubRequest:withRequestHandler:` to avoid useless building of stubbed response like `addRequestHandler:` does
 
 ## [1.0.6](https://github.com/AliSoftware/OHHTTPStubs/tree/1.0.6)
 
