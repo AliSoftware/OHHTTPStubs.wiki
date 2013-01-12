@@ -1,19 +1,16 @@
 # To link your application with the libOHHTTPStubs static library:
 
 1. Add the `OHHTTPStubs.xcodeproj` project to your application workspace, next to your application project
-2. Link `libOHHTTPStubs.a` with your application project:
-  * _Note: It is preferable to ensure that the target platform is currently set to "iOS Device" at that point, due to the Xcode bug described below that seems to appear mostly when any "iOS Simulator" target is selected._
+2. Build the library once for the "iOS Device" destination _(if you skipt this, you will likely have the Xcode4 bug described below)_
+3. Link `libOHHTTPStubs.a` with your application project:
   * Select your application project in the Project Navigator, then select your target in which you want to use `OHHTTPStubs`
-     (for example your Tests target if you will only use `OHHTTPStubs` in your Unit Tests)
+     (for example **your Tests target** if you will only use `OHHTTPStubs` in your Unit Tests)
   * Go to the "Build Phase" tab and open the "Link Binary With Libraries" phase
   * Use the "+" button to add the `libOHHTTPStubs.a` library to the libraries linked with your project
-3. When you need to use `OHHTTPStubs` classes, import the headers using square brackets: `#import <OHHTTPStubs/OHHTTPStubs.h>`
-
-> ### **Important Note**
-`OHHTTPStubs` is designed to be used **in test/debug code only**.
-**Don't link with it in production code when you compile your final application for the AppStore**.
-
-> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore. So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
+4. Select the `libOHHTTPStubs.a` file reference that has been added to your application projet, and change the "Location" dropdown
+  (in the "File Inspector" pane) to "Relative to Build Products" if it is not already.
+5. Add the relative path to `OHHTTPStubs` headers (something like `"../OHHTTPStubs"` probably) to your "Header Search Path" Build Settings
+6. When you need to use `OHHTTPStubs` classes, import the headers as usual, using `#import "OHHTTPStubs.h"`
 
 # Fixing Xcode4 "Relative to Build Products" bug
 
@@ -21,14 +18,34 @@ Due to a bug in Xcode4, when linking with a library built by another project in 
 
 This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefully, it **can be easily fixed**.
 
-* In your **Project Navigator**, under your application project, **select the `libOHHTTPStubs.a` file** reference (that has been added when you added the library to "Link Binary With Libraries" build phase)
-* **Check the "Location" dropdown** menu in the File Inspector. If it is **not** referenced as **"Relative to Build Products"**:
-  * Change the "Location" dropdown menu to **"Relative to Build Products"**
-  * Check that **its relative path is only composed of its name**, and not some strange path containing a lot of "`../../..`" for example.
-  * If this is not the case and you have some strange and long relative path, you will have to edit the `project.pbxproj` file of your projet to fix it (using Xcode itself or your favorite text editor). To do this, right-clic on your ".xcodeproj" file in the Finder and choose "Show Package Contents" to reveal the `project.pbxproj` file. _(You may keep your project open in Xcode during this operation)_
-* If you have had this bug of the erroneous path when adding the library, Xcode may have added a useless entry in the **"`Library Search Path`"** build setting too, which will contain the absolute path to your `DerivedData` subfolder. You may remove this useless entry.
+First, if you followed steps above, especially steps 2 and 4, you should have work around this bug and be good to go. If not, here is a definitive fix for this problem:
 
-Hopefully this bug will be fixed in a future version of Xcode4. In the meantime, fixing it this way ensure that the project implicit dependencies are detected correctly.
+* In the Finder, right-clic on your application's xcodeproj project file and select "Show Package Contents"
+* Double-clic on the `"project.pbxproj"` file inside that project bundle to open it (or open it with your favorite text editor)
+* In this text file, locate the occurrences of `"libOHHTTPStubs.a" in the `"PBXFileReference" section`. You should find a line like this (probably with another id instead of the `097935A1161B654E006DB5D5` below):
+
+    097935A1161B654E006DB5D5 /* libOHHTTPStubs.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "<somegarbage>/libOHHTTPStubs.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+
+* Fix the "path = " part of this line to only be `path = "libOHHTTPStubs.a";`
+* Make sure too that the end is `sourceTree = BUILT_PRODUCTS_DIR;` and not other value for `sourceTree`
+* Save and close the `project.pbxproj` file
+
+_Note: You don't even have to close your project/workspace in Xcode while you do those steps to fix the `project.pbxproj` file!_
+
+### Private API Warning
+
+`OHHTTPStubs` is designed to be used **in test/debug code only**.
+**Don't link with it in production code when you compile your final application for the AppStore**.
+
+> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore.
+So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
+
+### CocoaPods
+
+`OHHTTPStubs` is referenced in `CocoaPods`, so if you use CocoaPods you can add `pod OHHTTPStubs` to your Podfile instead of following the above instructions.
+
+Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
+so that its code (and the private API it uses) is not included in your release for the AppStore, as explained above.
 
 ---
 
