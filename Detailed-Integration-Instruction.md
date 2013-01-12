@@ -22,9 +22,11 @@ First, if you followed steps above, especially steps 2 and 4, you should have wo
 
 * In the Finder, right-clic on your application's xcodeproj project file and select "Show Package Contents"
 * Double-clic on the `"project.pbxproj"` file inside that project bundle to open it (or open it with your favorite text editor)
-* In this text file, locate the occurrences of `"libOHHTTPStubs.a" in the `"PBXFileReference" section`. You should find a line like this (probably with another id instead of the `097935A1161B654E006DB5D5` below):
+* In this text file, locate the occurrences of `"libOHHTTPStubs.a"` in the `"PBXFileReference" section`. You should find a line like this (probably with another id instead of the `097935A1161B654E006DB5D5` below):
 
-    097935A1161B654E006DB5D5 /* libOHHTTPStubs.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "<somegarbage>/libOHHTTPStubs.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+    ```
+097935A1161B654E006DB5D5 /* libOHHTTPStubs.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "../../...<somegarbage>.../libOHHTTPStubs.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+```
 
 * Fix the "path = " part of this line to only be `path = "libOHHTTPStubs.a";`
 * Make sure too that the end is `sourceTree = BUILT_PRODUCTS_DIR;` and not other value for `sourceTree`
