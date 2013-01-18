@@ -9,16 +9,15 @@
   * Use the "+" button to add the `libOHHTTPStubs.a` library to the libraries linked with your project
 4. Select the `libOHHTTPStubs.a` file reference that has been added to your application projet, and change the "Location" dropdown
   (in the "File Inspector" pane) to "Relative to Build Products" if it is not already.
-5. Add the relative path to `OHHTTPStubs` headers (something like `"../OHHTTPStubs"` probably) to your "Header Search Path" Build Settings
-6. When you need to use `OHHTTPStubs` classes, import the headers as usual, using `#import "OHHTTPStubs.h"`
+6. When you need to use `OHHTTPStubs` classes, import the headers using `#import <OHHTTPStubs/OHHTTPStubs.h>`
 
 # Fixing Xcode4 "Relative to Build Products" bug
 
-Due to a bug in Xcode4, when linking with a library built by another project in the workspace, Xcode do add the library file reference to the project, but **does not always reference its path correctly** (namely "Relative to Build Products") but sometimes relative to some absolute path.
+Due to a bug in Xcode4, when linking with a library built by another project in the workspace, Xcode do add the library file reference to the project, but **does not reference its path correctly** (namely "Relative to Build Products") but relative to some absolute path.
 
 This bug leads to **problems for Xcode to detect implicit dependencies**. Hopefully, it **can be easily fixed**.
 
-First, if you followed steps above, especially steps 2 and 4, you should have work around this bug and be good to go. If not, here is a definitive fix for this problem:
+First, if you followed steps above, especially steps 2 and 4, you should have work around this bug and won't have the problem at all. If not, here is a definitive fix for this problem:
 
 * In the Finder, right-clic on your application's xcodeproj project file and select "Show Package Contents"
 * Double-clic on the `"project.pbxproj"` file inside that project bundle to open it (or open it with your favorite text editor)
