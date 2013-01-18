@@ -4,7 +4,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 
 Easier integration process:
 
-* Use `#import <OHHTTPStubs/OHHTTPStubs.h>`
+* Use `#import <OHHTTPStubs/OHHTTPStubs.h>` again
 * But adding the path to the library headers in your application project's `HEADER_SEARCH_PATH` is no longer needed!
 
 ## [1.1.1](https://github.com/AliSoftware/OHHTTPStubs/tree/1.1.1)
