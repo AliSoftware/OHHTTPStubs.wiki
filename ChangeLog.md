@@ -10,9 +10,9 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 * Fixed crash when calling "setEnabled:" / "registerClass:" multiple times
 * New integration process: we don't use the `PortableLibrary.xcconfig` anymore (as it generated problems for people using configuration with names other than "Debug" and "Release"). _(1)_
 
-> You will now have to indicate the folder containing headers for `OHHTTPStubs` in your `HEADER_SEARCH_PATH` Build Settings, and we are back to `#import "OHHTTPStubs.h"` until a better solution is found _(1)_
+_You will now have to indicate the folder containing headers for `OHHTTPStubs` in your `HEADER_SEARCH_PATH` Build Settings, and we are back to `#import "OHHTTPStubs.h"` until a better solution is found_
 
-_(1) This modification for the integration process did only last for version 1.1.1. 1.1.2 restored `#import <OHHTTPStubs/OHHTTPStubs.h>` but using a much better solution than the previous xcconfig used. See above_
+> _(1) This modification for the integration process did only last for version 1.1.1. 1.1.2 restored `#import <OHHTTPStubs/OHHTTPStubs.h>` but using a much better solution than the previous xcconfig used. See above_
 
 ## [1.1.0](https://github.com/AliSoftware/OHHTTPStubs/tree/1.1.0)
 
