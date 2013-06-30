@@ -9,7 +9,7 @@ _Be careful anyway to include it only in your test targets, or only use its symb
 so that its code (and the private API it uses) is not included in your release for the AppStore, as explained below._
 
 
-## Integrating the library manually using the dedicated xcodeproj
+## Integrating the library manually
 
 If you prefer to integrate `OHHTTPStubs` manually, simply add the xcodeproj in your workspace and link the library produced by this xcodeproj with your application.
 
