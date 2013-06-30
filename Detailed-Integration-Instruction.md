@@ -1,6 +1,6 @@
 # Detailed integration instructions
 
-### Using CocoaPods
+## Using CocoaPods
 
 The recommended way to integrate `OHHTTPStubs` in your project is using [CocoaPods](http://cocoapods.org/).
 Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
@@ -9,7 +9,7 @@ _Be careful anyway to include it only in your test targets, or only use its symb
 so that its code (and the private API it uses) is not included in your release for the AppStore, as explained below._
 
 
-### Integrating the library manually using the dedicated xcodeproj
+## Integrating the library manually using the dedicated xcodeproj
 
 If you prefer to integrate `OHHTTPStubs` manually, simply add the xcodeproj in your workspace and link the library produced by this xcodeproj with your application.
 
@@ -26,7 +26,7 @@ To do this, you should follow the following detailed instructions:
   (in the "File Inspector" pane) to "Relative to Build Products" if it is not already.
 6. When you need to use `OHHTTPStubs` classes, import the headers using `#import <OHHTTPStubs/OHHTTPStubs.h>`
 
-##### Fixing Xcode4 "Relative to Build Products" bug
+#### Fixing Xcode4 "Relative to Build Products" bug
 
 Due to a bug in Xcode4, when linking with a library built by another project in the workspace, Xcode do add the library file reference to the project, but **does not reference its path correctly** (namely "Relative to Build Products") but relative to some absolute path.
 
@@ -48,7 +48,7 @@ First, if you followed steps above, especially steps 2 and 4, you should have wo
 
 _Note: You don't even have to close your project/workspace in Xcode while you do those steps to fix the `project.pbxproj` file!_
 
-### Private API Warning
+## Private API Warning
 
 `OHHTTPStubs` is designed to be used **in test/debug code only**.
 **Don't link with it in production code when you compile your final application for the AppStore**.
