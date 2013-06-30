@@ -1,4 +1,19 @@
-# To link your application with the libOHHTTPStubs static library:
+# Detailed integration instructions
+
+### Using CocoaPods
+
+The recommended way to integrate `OHHTTPStubs` in your project is using [CocoaPods](http://cocoapods.org/).
+Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
+
+_Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
+so that its code (and the private API it uses) is not included in your release for the AppStore, as explained below._
+
+
+### Integrating the library manually using the dedicated xcodeproj
+
+If you prefer to integrate `OHHTTPStubs` manually, simply add the xcodeproj in your workspace and link the library produced by this xcodeproj with your application.
+
+To do this, you should follow the following detailed instructions:
 
 1. Add the `OHHTTPStubs.xcodeproj` project to your application workspace, next to your application project
 2. Build the library once for the "iOS Device" destination _(if you skipt this, you will likely have the Xcode4 bug described below)_
@@ -11,7 +26,7 @@
   (in the "File Inspector" pane) to "Relative to Build Products" if it is not already.
 6. When you need to use `OHHTTPStubs` classes, import the headers using `#import <OHHTTPStubs/OHHTTPStubs.h>`
 
-# Fixing Xcode4 "Relative to Build Products" bug
+##### Fixing Xcode4 "Relative to Build Products" bug
 
 Due to a bug in Xcode4, when linking with a library built by another project in the workspace, Xcode do add the library file reference to the project, but **does not reference its path correctly** (namely "Relative to Build Products") but relative to some absolute path.
 
@@ -40,14 +55,3 @@ _Note: You don't even have to close your project/workspace in Xcode while you do
 
 > _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore.
 So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
-
-### CocoaPods
-
-`OHHTTPStubs` is referenced in `CocoaPods`, so if you use CocoaPods you can add `pod OHHTTPStubs` to your Podfile instead of following the above instructions.
-
-Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
-so that its code (and the private API it uses) is not included in your release for the AppStore, as explained above.
-
----
-
-_Note that you may also drag the `.h` & `.m` files of `OHHTTPStubs` directly in your own project instead, instead of link with the static library, but this is generally cleaner to use a separate static library as it avoids messing with your own files specific to your application and makes any update of OHHTTPStubs easier too. Besides, it is the recommanded way in Xcode4, and workspaces are especially designed for this._
