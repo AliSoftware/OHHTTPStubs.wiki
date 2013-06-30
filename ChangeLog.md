@@ -8,7 +8,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 * Added API documentation in the headers
 * Remove all internal uses of Apple's private APIs
 
-> _Be careful: if you forgot to remove your use of `OHHTTPStubs` and your stubs from the binary you sent to the AppStore, your app would have been rejected by Apple before as it was using private API (which was a way to make sure not to forget to remove them), but now it would be accepted silently. So don't forget to remove your stubs and `OHHTTPStubs` from your final binary!_
+> _Be careful: if you forgot to remove your use of `OHHTTPStubs` and your stubs from the binary you sent to the AppStore, your app would have been rejected by Apple before 2.0.0, as it was using private API (which was a way to make sure not to forget to remove them), but now it would be accepted silently. So don't forget to remove your stubs and `OHHTTPStubs` from your final binary!_
 
 ## [1.2.2](https://github.com/AliSoftware/OHHTTPStubs/tree/1.2.2)
 
