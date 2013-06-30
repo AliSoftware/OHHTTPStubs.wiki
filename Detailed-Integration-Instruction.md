@@ -1,12 +1,20 @@
 # Detailed integration instructions
 
+## Private API Warning
+
+`OHHTTPStubs` is designed to be used **in test/debug code only**.
+**Don't link with it in production code when you compile your final application for the AppStore**.
+
+> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore.
+So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
+
 ## Using CocoaPods
 
 The recommended way to integrate `OHHTTPStubs` in your project is using [CocoaPods](http://cocoapods.org/).
 Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
 
 _Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
-so that its code (and the private API it uses) is not included in your release for the AppStore, as explained below._
+so that its code (and the private API it uses) is not included in your release for the AppStore, as explained above._
 
 
 ## Integrating the library manually
@@ -47,11 +55,3 @@ First, if you followed steps above, especially steps 2 and 4, you should have wo
 * Save and close the `project.pbxproj` file
 
 _Note: You don't even have to close your project/workspace in Xcode while you do those steps to fix the `project.pbxproj` file!_
-
-## Private API Warning
-
-`OHHTTPStubs` is designed to be used **in test/debug code only**.
-**Don't link with it in production code when you compile your final application for the AppStore**.
-
-> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore.
-So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
