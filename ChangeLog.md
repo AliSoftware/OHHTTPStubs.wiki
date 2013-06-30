@@ -3,6 +3,8 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 ## [2.0.0](https://github.com/AliSoftware/OHHTTPStubs/tree/2.0.0)
 
 * Simplified API
+  * removed instance methods, no more public `sharedInstance`: directly call class methods on the `OHHTTPStubs` class
+  * The old and problematic `addRequestHandler:` method has been removed, use `shouldStubRequestsPassingTest:withStubResponse:` instead, which is more efficient
 * Added API documentation in the headers
 
 ## [1.2.1](https://github.com/AliSoftware/OHHTTPStubs/tree/1.2.1)
