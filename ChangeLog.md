@@ -4,7 +4,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 
 * Simplified API
   * removed instance methods, no more public `sharedInstance`: directly call class methods on the `OHHTTPStubs` class
-  * The old and problematic `addRequestHandler:` method has been removed, use `shouldStubRequestsPassingTest:withStubResponse:` instead, which is more efficient
+  * The old and problematic `addRequestHandler:` method has been deprecated and should not be used anymore. Use `stubRequestsPassingTest:withStubResponse:` instead, which is more efficient
 * Added API documentation in the headers
 * Remove all internal uses of Apple's private APIs
 
