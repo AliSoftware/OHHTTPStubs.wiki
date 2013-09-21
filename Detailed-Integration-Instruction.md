@@ -1,11 +1,9 @@
 # Detailed integration instructions
 
-## Private API Warning
+## Warning about AppStore releases
 
-`OHHTTPStubs` is designed to be used **in test/debug code only**.
-**Don't link with it in production code when you compile your final application for the AppStore**.
+`OHHTTPStubs` is designed to be used in test/debug code only: **Don't forget not to link with it in production code when you compile your final application for the AppStore** or your stubs will still be active in your official release, which is probably not what you want.
 
-> _Its code use a private API to build an `NSHTTPURLResponse`, which is not authorized by Apple in applications published on the AppStore.
 So you will probably only link it with your Unit Tests target, or inside some `#if DEBUG`/`#endif` portions of your code._
 
 ## Using CocoaPods
