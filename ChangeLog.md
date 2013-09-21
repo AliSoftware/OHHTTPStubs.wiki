@@ -8,7 +8,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
   * Old API is still there but deprecated, and will be removed in next major version
   * To convert to the new API, you will mainly simply:
      * extract the `responseTime:` parameter to a method call of its own (`return [OHHTTPStubsResponse responseWithData:data statusCode:code responseTime:time headers:header];` will become `return [[OHHTTPStubsResponse responseWithData:data statusCode:code headers:headers] responseTime:time];` etc.)
-     * convert `responseWithFile:path` to `responseWithFileAtPath:OHPathForFileInBundle(path,nil)`
+     * convert `responseWithFile:filename` to `responseWithFileAtPath:OHPathForFileInBundle(filename,nil)`
 
 > Note: version `2.1.0-RC`, `2.1.0-rc.1`, `2.2.0-RC` and `2.2.1-RC` were intermediate Release Candidate versions during the big refactoring and migration to `2.2.1`, with the same new features as listed above basicaly, but without the last-minute bugfixes before official release.
 
