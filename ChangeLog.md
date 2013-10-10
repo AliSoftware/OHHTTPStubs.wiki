@@ -8,7 +8,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 
 ## [2.4.0](https://github.com/AliSoftware/OHHTTPStubs/tree/2.4.0)
 
-* Added support for `NSURLSession` (thx to @ndonald2)
+* Added support for `NSURLSession` (thx to @ndonald2) [#31](https://github.com/AliSoftware/OHHTTPStubs/issues/31) [#34](https://github.com/AliSoftware/OHHTTPStubs/issues/34)
 
 ## [2.3.1](https://github.com/AliSoftware/OHHTTPStubs/tree/2.3.1)
 
