@@ -18,6 +18,8 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 
 > The Old API has now totally disappeared, leaving only a clean and simple API without the spam due to old deprecated methods.
 
+Note: **If you have already removed the calls to all `OHHTTPStubs` deprecated API in your code, you can switch to this `3.0.0` version without any further changes in your code**.
+
 ## [2.4.0](https://github.com/AliSoftware/OHHTTPStubs/tree/2.4.0)
 
 * Added support for `NSURLSession` (thx to @ndonald2) [#31](https://github.com/AliSoftware/OHHTTPStubs/issues/31) [#34](https://github.com/AliSoftware/OHHTTPStubs/issues/34)
