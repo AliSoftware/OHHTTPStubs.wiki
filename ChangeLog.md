@@ -3,7 +3,7 @@ _You can download previous versions [here](https://github.com/AliSoftware/OHHTTP
 ## [3.0.2](https://github.com/AliSoftware/OHHTTPStubs/tree/3.0.2)
 
 * Fixed issue with cookies when request.URL is nil ([#39](https://github.com/AliSoftware/OHHTTPStubs/pull/39))
-* Fixed missing `-ObjC` flag in Unit Tests target
+* Fixed missing `-ObjC` flag in Unit Tests target _(that made it unable to call category methods)_
 * Fixed Unit Tests on iOS6 _(`NSURLSession`-related Unit Tests now skipped when run on iOS<7 or OSX<10.9, as `NSURLSession` is not available on those target)_
 
 ## [3.0.1](https://github.com/AliSoftware/OHHTTPStubs/tree/3.0.1)
