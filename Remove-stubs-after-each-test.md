@@ -1,5 +1,3 @@
-# Don't forget to remove all stubs after each test
-
 When you use `OHHTTPStubs` to stub network requests for your Unit Tests, keep in mind that each stub that you may add in a test case is still in place when the next test executes.
 
 **This is the reason why I strongly suggest to remove all stubs after each of your test case to** be sure they don't interfere with other test cases.
