@@ -53,3 +53,7 @@ First, if you followed steps above, especially steps 2 and 4, you should have wo
 * Save and close the `project.pbxproj` file
 
 _Note: You don't even have to close your project/workspace in Xcode while you do those steps to fix the `project.pbxproj` file!_
+
+#### "unrecognised selector sent to instance" error
+
+If you get an "unrecognised selector sent to instance" runtime error when calling one of the method declared in `OHHTTPStubs` categories, make sure that the project you want to link with `OHHTTPStubs` has the `-ObjC` flag in its "Other Linker Flags" (`OTHER_LDFLAGS`) build setting (this is normally the default in projects created in latest versions of Xcode). [See the Apple doc for more details](https://developer.apple.com/library/mac/qa/qa1490/_index.html).
