@@ -1,4 +1,4 @@
-* [Usage examples](#usage-examples)
+* [Simple examples](#simple-examples)
   * [Stub all requests with some given NSData](#stub-all-requests-with-some-given-nsdata)
   * [Stub only requests to your WebService](#stub-only-requests-to-your-webservice)
   * [Set request and response time](#set-request-and-response-time)
@@ -10,6 +10,7 @@
   * [Name your stubs and log their activation](#name-your-stubs-and-log-their-activation)
 
 ---
+## Simple examples
 
 ### Stub all requests with some given NSData
 
