@@ -43,6 +43,7 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 
 ### 3. Send your request using AFNetworking
 
+```
 [sessionMgr POST:@"/login"
       parameters:@{ @"login":@"foo", @"password":@"bar" }
          success:…
