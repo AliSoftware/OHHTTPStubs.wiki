@@ -41,7 +41,7 @@ sessionMgr = [[AFHTTPSessionManager alloc] initWithBaseURL:… sessionConfigurat
 sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 ```
 
-### 3. Send your request using AFNetworking
+### 3. Send your request as usual
 
 ```
 [sessionMgr POST:@"/login"
