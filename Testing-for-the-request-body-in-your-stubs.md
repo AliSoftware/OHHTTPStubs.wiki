@@ -59,5 +59,5 @@ Finally, you could write your stubs that way to test the parameters used for the
             && [requestParams[@"password"] isEqualToString:@"bar"];
     } withStubResponse:^OHHTTPStubsResponse *(NSURLRequest *request) {
         return [OHHTTPStubsResponse responseWithData:validLoginResponseData statusCode:200 headers:headers];
-    }].name = expectedUrlPath;
+    }].name = @"login";
 ```
