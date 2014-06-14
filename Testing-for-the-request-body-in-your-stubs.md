@@ -12,7 +12,7 @@ Thus you can easily use this method to store the request body, or the parameters
 
 ## Example using AFNetworking 2.0+
 
-If you are using `AFNetworking` 2.0+ to build your request, you can provide a custom `AFHTTPRequestSerializer` class to associate some properties to your requests when building them.
+If you are using `AFNetworking` 2.0+ to build your request, you can provide a custom `AFHTTPRequestSerializer` class to associate some properties to your requests when building them. Here is an example on how to do that to automatically associate the parameters and body to each request build using the RequestSerializer.
 
 ### 1. Create a new `AFHTTPRequestSerializer` subclass
 
