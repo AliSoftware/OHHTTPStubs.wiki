@@ -1,6 +1,6 @@
 ## The issue with HTTPBody
 
-[As seen in issue #52](https://github.com/AliSoftware/OHHTTPStubs/issues/52), unfortunately once the request arrives to `OHHTTPStubs` methods ready to be stubbed, the `HTTPBody` or the `NSURLRequest` has already be transformed internally (probably to an `HTTPBodyStream`?) and is thus unavailable to query.
+[As seen in issue #52](https://github.com/AliSoftware/OHHTTPStubs/issues/52), unfortunately when you send `POST` requests (with a body) using `NSURLSession`, once the request arrives to `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:`, the `HTTPBody` or the `NSURLRequest` can't be accessed anymore (probably already transformed internally to an `HTTPBodyStream`?).
 
 Therefore, you cannot directly test the `request.HTTPBody` in your `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:]` as the `HTTPBody` will be `nil` at that time.
 
@@ -42,7 +42,15 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 
 This way, every request build using `[sessionMgr POST:… parameters:parameters success:… failure:…]` will automatically have those two properties stored alongside with it containing the parameters and body.
 
-### 3. Write your stubs
+### 3. Send your request using AFNetworking
+
+[sessionMgr POST:@"/login"
+      parameters:@{ @"login":@"foo", @"password":@"bar" }
+         success:…
+         failure:…
+];
+```
+### 4. Write your stubs
 
 Finally, you could write your stubs that way to test the parameters used for the request:
 ```
