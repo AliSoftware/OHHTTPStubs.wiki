@@ -55,17 +55,17 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 
 ```
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-        NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
-        // You could also query the request body if needed using the associated property too:
-        // NSData* requestBody = [NSURLProtocol propertyForKey:@"HTTPBody" inRequest:request];
-        // NSString* bodyString = [[NSString alloc] initWithData:requestBody encoding:NSUTF8StringEncoding];
+    NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
+    // You could also query the request body if needed using the associated property too:
+    // NSData* requestBody = [NSURLProtocol propertyForKey:@"HTTPBody" inRequest:request];
+    // NSString* bodyString = [[NSString alloc] initWithData:requestBody encoding:NSUTF8StringEncoding];
 
-        // Only stub POST requests to "/login" with "user" = "foo" & "password" = "bar"
-        return [request.HTTPMethod isEqualToString:@"POST"]
-            && [request.URL.path isEqualToString:@"/login"]
-            && [requestParams[@"user"] isEqualToString:@"foo"]
-            && [requestParams[@"password"] isEqualToString:@"bar"];
-    } withStubResponse:^OHHTTPStubsResponse *(NSURLRequest *request) {
-        return [OHHTTPStubsResponse responseWithData:validLoginResponseData statusCode:200 headers:headers];
-    }].name = @"login";
+    // Only stub POST requests to "/login" with "user" = "foo" & "password" = "bar"
+    return [request.HTTPMethod isEqualToString:@"POST"]
+        && [request.URL.path isEqualToString:@"/login"]
+        && [requestParams[@"user"] isEqualToString:@"foo"]
+        && [requestParams[@"password"] isEqualToString:@"bar"];
+} withStubResponse:^OHHTTPStubsResponse *(NSURLRequest *request) {
+    return [OHHTTPStubsResponse responseWithData:validLoginResponseData statusCode:200 headers:headers];
+}].name = @"login";
 ```
