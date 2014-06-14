@@ -2,7 +2,7 @@
 
 [As seen in issue #52](https://github.com/AliSoftware/OHHTTPStubs/issues/52), unfortunately **when you send `POST` requests (with a body) using `NSURLSession`**, once the request arrives to `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:`, **the `HTTPBody` or the `NSURLRequest` can't be accessed anymore** (probably already transformed internally to an `HTTPBodyStream`?).
 
-Therefore, you cannot directly test the `request.HTTPBody` in your `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:]` as the `HTTPBody` will be `nil` at that time.
+Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:]`** as the `HTTPBody` property will return `nil` at that time.
 
 ## The workaround
 
