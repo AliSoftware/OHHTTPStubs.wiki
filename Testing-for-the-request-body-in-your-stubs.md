@@ -12,7 +12,9 @@ Thus you can easily use this method to store the request body, or the parameters
 
 ## Example using AFNetworking 2.0+
 
-If you are using `AFNetworking` 2.0+ to build your request, you can provide a custom `AFHTTPRequestSerializer` class to associate some properties to your requests when building them. Here is an example on how to do that to automatically associate the parameters and body to each request build using the RequestSerializer.
+If you are using `AFNetworking` 2.0+ to build your request, you can provide a custom `AFHTTPRequestSerializer` class to associate some properties to your requests when building them.
+
+Here is an example on how to do that to automatically associate the parameters and body to each request build using the RequestSerializer.
 
 ### 1. Create a new `AFHTTPRequestSerializer` subclass
 
@@ -34,13 +36,10 @@ If you are using `AFNetworking` 2.0+ to build your request, you can provide a cu
 
 ### 2. Use it with your `AFHTTPSessionManager`
 
-When you initialize your `AFHTTPSessionManager` instance, simply set its `requestSerializer` property to an instance of this `AnnotatedRequestSerializer`:
 ```
 sessionMgr = [[AFHTTPSessionManager alloc] initWithBaseURL:… sessionConfiguration:…];
 sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 ```
-
-This way, every request build using `[sessionMgr POST:… parameters:parameters success:… failure:…]` will automatically have those two properties stored alongside with it containing the parameters and body.
 
 ### 3. Send your request using AFNetworking
 
@@ -50,9 +49,9 @@ This way, every request build using `[sessionMgr POST:… parameters:parameters 
          failure:…
 ];
 ```
+
 ### 4. Write your stubs
 
-Finally, you could write your stubs that way to test the parameters used for the request:
 ```
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
         NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
