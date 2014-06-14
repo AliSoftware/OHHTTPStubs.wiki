@@ -6,7 +6,7 @@ Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStu
 
 ## The workaround
 
-A nice workaround if you really need to check for the body is to use `[NSURLProtocol setProperty:forKey:inRequest:]` which allows you to associate arbitrary key/value pairs to your `NSURLRequests` that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
+A nice workaround is to use `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate arbitrary key/value pairs to your `NSURLRequests` that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
 
 Thus you can easily use this method to store the request body, or the parameters dictionary used to build the query part of your `GET` URLs or the body of your `POST` request, or the `RPC` method that your request intends to call, or whatnot, alongside your request. And use it to conditionally stub your requests then.
 
