@@ -1,6 +1,6 @@
 ## The issue with HTTPBody
 
-[As seen in issue #52](https://github.com/AliSoftware/OHHTTPStubs/issues/52), unfortunately **when you send `POST` requests (with a body) using `NSURLSession`**, by the time the request arrives to `OHHTTPStubs`, **the `HTTPBody` of the `NSURLRequest` can't be accessed anymore** (probably already transformed internally to an `HTTPBodyStream`?).
+[As seen in issue #52](https://github.com/AliSoftware/OHHTTPStubs/issues/52), unfortunately **when you send `POST` requests (with a body) using `NSURLSession`**, by the time the request arrives to `OHHTTPStubs`, **the `HTTPBody` of the `NSURLRequest` can't be accessed anymore** (probably already transformed internally to an `HTTPBodyStream`?). This is a known Apple bug.
 
 Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:]`** as the `HTTPBody` property will return `nil` at that time.
 
