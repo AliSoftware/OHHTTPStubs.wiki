@@ -18,7 +18,8 @@ You select if your Tests will be independent or hosted by your app by selecting 
 [[NonHostedTests.png]]
 
 When you select "None" in the drop-down menu, your Test Bundle will be launched **on its own**. Your application **won't be launched at all** and there will only be your `SomeFooAppTests`  bundle loaded in memory.
-That's the classic case.
+
+**That's the classic case and generally the one you need**.
 
 In such case, there is nothing special to care about, the `OHHTTPStubs` class will only be loaded once, there will be only one set of stubs, you setup your `OHHTTPStubs` generally in your `-(void)setUp` method or inside each `-(void)testXXX` method and you are good to go.
 
