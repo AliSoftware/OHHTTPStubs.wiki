@@ -1,6 +1,6 @@
 [See related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
 
-* Introduction & Reminder
+* Two very different kind of tests
   * Non-Hosted Tests
   * Hosted Tests
 * Use the right type of tests to fit your needs
@@ -10,7 +10,7 @@
   * If you do need UI testing
 * A workaround if you really need it
 
-# Introduction & Reminder
+# Two very different kind of tests
 
 In Xcode you can perform two kind of tests when you have a Test Bundle : Unit Tests (independent) and Application Tests (hosted).
 
@@ -20,9 +20,11 @@ You select if your Tests will be independent or hosted by your app by selecting 
 
 [[NonHostedTests.png]]
 
-When you select "None" in the drop-down menu, your Test Bundle will be launched **on its own**. Your application **won't be launched at all** and there will only be your `SomeFooAppTests`  bundle loaded in memory.
+When you select "None" in the drop-down menu, your Test Bundle will be launched **on its own**. Your application **won't be launched at all** and there will only be your `SomeFooAppTests` bundle loaded in memory.
 
 **That's the classic case and generally the one you need**.
+
+[[NonHostedTests-Arch.png]]
 
 In such case, there is nothing special to care about, the `OHHTTPStubs` class will only be loaded once, there will be only one set of stubs, you setup your `OHHTTPStubs` generally in your `-(void)setUp` method or inside each `-(void)testXXX` method and you are good to go, everything works like expected.
 
@@ -41,6 +43,8 @@ When you select your application name in the drop-down menu, here is what Xcode 
 * Xcode then loads the Test bundle, like a "plugin" (in fact it uses the [OSX Plugin Architecture described here](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/LoadingCode/LoadingCode.html#//apple_ref/doc/uid/10000052-SW1)) into the app binary, then executes the Unit Tests inside the app
 
 > **These tests are generally only suited for UI testing, not for logic testing**.
+
+[[AppHostedTests-Arch.png]]
 
 At that point, **both the App bundle and the Test bundle are loaded in memory**. And in fact, if you linked `OHHTTPStubs` (and any other library) with **both** the App target **and** the Test target, the library will be loaded twice and there will be two instances loaded concurrently in memory, one by the App bundle and one by the Test bundle loaded as a "plugin"!
 
