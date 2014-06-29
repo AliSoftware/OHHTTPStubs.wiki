@@ -5,6 +5,9 @@
   * Hosted Tests
 * Use the right type of tests to fit your needs
 * Tricky case when using Hosted (Application) Tests
+* Summary of the two recommended configurations
+  * If you don't need UI testing
+  * If you do need UI testing
 * A workaround if you really need it
 
 # Introduction & Reminder
@@ -21,7 +24,9 @@ When you select "None" in the drop-down menu, your Test Bundle will be launched 
 
 **That's the classic case and generally the one you need**.
 
-In such case, there is nothing special to care about, the `OHHTTPStubs` class will only be loaded once, there will be only one set of stubs, you setup your `OHHTTPStubs` generally in your `-(void)setUp` method or inside each `-(void)testXXX` method and you are good to go.
+In such case, there is nothing special to care about, the `OHHTTPStubs` class will only be loaded once, there will be only one set of stubs, you setup your `OHHTTPStubs` generally in your `-(void)setUp` method or inside each `-(void)testXXX` method and you are good to go, everything works like expected.
+
+When using this kind of tests, you may even add `OHHTTPStubs` to your Application target if you need to stub requests when running the application for real (for example if some WebServices are not available yet and you need to stub them until the WS is is production), those stubs won't impact the ones you use when running your tests. The stubs you would then setup in your `application:didFinishLaunchingWithOptions:` (or some place else) will only be setup and called when you run you app, and the ones you setup in your test bundle (in `-(void)setUp` or some other place) will only be configured when you run your tests.
 
 > _In this configuration, you will have to add the classes you want to test (like your model classes for example) to your Test Target (in addition to having them in your App Target) so that they got compiled with the Test Target and that you can use and test them._
 
@@ -67,6 +72,23 @@ If you want to have different stubs for when you run your application code and w
 * If you still need Hosted (Application) tests because you will need to test some UI, you may setup the stubs you want to use when loading your app in some other place than `applicationDidFinishLaunching`, like some other place that only gets called when the app is running for real and not when it is launched to host UI tests
 
 But **the most relevant thing to do is probably to remove the `OHHTTPStubs` from the libraries linked against your Test Bundle, because the library would already have been loaded by the app bundle itself!
+
+# Summary of the two recommended configurations
+
+## If you don't need UI testing
+
+* Select "None" in the dropdown menu in the "General" tab of your test target. The app won't be launched to run your test and only test bundle will be loaded.
+* Add the classes you need to test (like model classes etc) to your test target (in addition to your app target of course) to be able to access and test them
+* Link `OHHTTPStubs` to your test target to be able to use it during your tests
+* You may also link `OHHTTPStubs` to your app target if you need to stub some requests when your app is running, like to mock some WebService that is not available yet
+
+## If you do need UI testing
+
+* Select your app name in the dropdown menu in the "General" tab of your test target. That way, the app will be launched and will then load the test bundle as a "plugin" and host it to run the tests
+* Don't add the classes you need to test (like model classes etc) to your test target, as they will already be loaded by your app bundle that will host the tests during testing
+* If you already linked `OHHTTPStubs` to your app target, don't link it to your test target too, as it will already be loaded by your app bundle that will host the test bundle during testing.
+* If you don't need to link `OHHTTPStubs` to your app target because you don't need to mock any WebService when running the app for real but only need to stub requests during tests, link `OHHTTPStubs` to your test target but not to your app target.
+* In either case, as the test bundle will be hosted/loaded by the app bundle, don't link `OHHTTPStubs` (as any other library) in *both* targets, as it would load it twice at runtime and you would end up with two distinct instances
 
 # A workaround if you really need it
 
