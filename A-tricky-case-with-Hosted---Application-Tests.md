@@ -1,5 +1,12 @@
 [See related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
 
+* Introduction & Reminder
+  * Non-Hosted Tests
+  * Hosted Tests
+* Use the right type of tests to fit your needs
+* Tricky case when using Hosted (Application) Tests
+* A workaround if you really need it
+
 # Introduction & Reminder
 
 In Xcode you can perform two kind of tests when you have a Test Bundle : Unit Tests (independent) and Application Tests (hosted).
@@ -8,14 +15,18 @@ You select if your Tests will be independent or hosted by your app by selecting 
 
 ### Non-Hosted Tests (Unit Tests)
 
+[[NonHostedTests.png]]
+
 When you select "None" in the drop-down menu, your Test Bundle will be launched **on its own**. Your application **won't be launched at all** and there will only be your `SomeFooAppTests`  bundle loaded in memory.
 That's the classic case.
 
 In such case, there is nothing special to care about, the `OHHTTPStubs` class will only be loaded once, there will be only one set of stubs, you setup your `OHHTTPStubs` generally in your `-(void)setUp` method or inside each `-(void)testXXX` method and you are good to go.
 
-> _Note: In this configuration, you will have to add the classes you want to test (like your model classes for example) to your Test Target (in addition to having them in your App Target) so that they got compiled with the Test Target and that you can use and test them._
+> _In this configuration, you will have to add the classes you want to test (like your model classes for example) to your Test Target (in addition to having them in your App Target) so that they got compiled with the Test Target and that you can use and test them._
 
 ### Hosted Tests (Application Tests)
+
+[[AppHostedTests.png]]
 
 When you select your application name in the drop-down menu, here is what Xcode does when you ask it to run tests:
 
@@ -23,15 +34,17 @@ When you select your application name in the drop-down menu, here is what Xcode 
 * The `application:didFinishLaunchingWithOptions:` method of your application
 * Xcode then loads the Test bundle, like a "plugin" (in fact it uses the [OSX Plugin Architecture described here](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/LoadingCode/LoadingCode.html#//apple_ref/doc/uid/10000052-SW1)) into the app binary, then executes the Unit Tests inside the app
 
-**These tests are generally suited for UI testing, not for logic testing**.
+> **These tests are generally only suited for UI testing, not for logic testing**.
 
-At that point, **both the App bundle and the Test bundle are loaded in memory**. And in fact, if you linked `OHHTTPStubs` (and any other library) with **both** the App target **and** the Test target, the library will be loaded twice and there will be two instances loaded concurrently in memory, one by the App bundle and one by the Test bundle loaded as a "plugin"! That's why it gets tricky…
+At that point, **both the App bundle and the Test bundle are loaded in memory**. And in fact, if you linked `OHHTTPStubs` (and any other library) with **both** the App target **and** the Test target, the library will be loaded twice and there will be two instances loaded concurrently in memory, one by the App bundle and one by the Test bundle loaded as a "plugin"!
 
-_This is how Xcode Hosted Test Bundle works, and the following is true for any library you happen to link with both bundles/targets, not just `OHHTTPStubs`._
+**That's why it gets tricky…**
 
-> _Note: In this configuration, you **won't** have to add the classes you want to test (like your model classes for example) to your Test Target because they will already be compiled and loaded by your App Bundle that hosts your Test Bundle._
+_Note that this is how Xcode Hosted Test Bundle works, and the following is true for any library you happen to link with both bundles/targets, not just `OHHTTPStubs`._
 
-# Which case matches what you need?
+> _In this configuration, you **won't** have to add the classes you want to test (like your model classes for example) to your Test Target because they will already be compiled and loaded by your App Bundle that hosts your Test Bundle._
+
+# Use the right type of tests to fit your needs
 
 "Hosted Tests" (or Application Tests) is generally only suitable for when you need to do some UI testing. If you only want to perform functional/logic tests, then go back to standard Unit Tests by selecting "None" from the dropdown menu in the "General" tab of your test bundle.
 
@@ -54,7 +67,7 @@ If you want to have different stubs for when you run your application code and w
 
 But **the most relevant thing to do is probably to remove the `OHHTTPStubs` from the libraries linked against your Test Bundle, because the library would already have been loaded by the app bundle itself!
 
-# Solutions
+# A workaround if you really need it
 
 Again, the solution that generally best fits when you really need Hosted Tests (that gets the app launched before starting the tests) is to **not link the `OHHTTPStubs` library to the test target** but only to the app target, as the test bundle will be hosted by the app bundle at runtime anyway.
 
