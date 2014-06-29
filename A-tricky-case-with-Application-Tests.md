@@ -1,4 +1,4 @@
-[See related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
+_[See related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
 
 * Two very different kind of tests
   * Non-Hosted Tests
