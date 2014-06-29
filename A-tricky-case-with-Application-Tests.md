@@ -75,7 +75,7 @@ If you want to have different stubs for when you run your application code and w
 * Maybe Hosted tests is then not what you are looking for, and maybe switching back to "None" in the dropdown of the "General" tab of your Test target is what you need. **If you don't need to test the UI but only the app logic (model classes, logic and algorithms but not app UI) then Hosted tests are probably not for you.**
 * If you still need Hosted (Application) tests because you will need to test some UI, you may setup the stubs you want to use when loading your app in some other place than `applicationDidFinishLaunching`, like some other place that only gets called when the app is running for real and not when it is launched to host UI tests
 
-But **the most relevant thing to do is probably to remove the `OHHTTPStubs` from the libraries linked against your Test Bundle, because the library would already have been loaded by the app bundle itself!
+But **the most relevant thing to do is probably to remove the `OHHTTPStubs` from the libraries linked against your Test Bundle**, because the library would already have been loaded by the app bundle itself!
 
 # Summary of the two recommended configurations
 
