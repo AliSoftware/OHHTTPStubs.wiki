@@ -46,9 +46,11 @@ When you select your application name in the drop-down menu, here is what Xcode 
 
 [[AppHostedTests-Arch.png]]
 
-At that point, **both the App bundle and the Test bundle are loaded in memory**. And in fact, if you linked `OHHTTPStubs` (and any other library) with **both** the App target **and** the Test target, the library will be loaded twice and there will be two instances loaded concurrently in memory, one by the App bundle and one by the Test bundle loaded as a "plugin" (as illustrated by the figure above)! _(**Spoiler**: the solution is to avoid linking `OHHTTPStubs` to the test target so that it is only loaded once)_
+At that point, **both the App bundle and the Test bundle are loaded in memory**. And in fact, if you linked `OHHTTPStubs` (and any other library) with **both** the App target **and** the Test target, the library will be loaded twice and there will be two instances loaded concurrently in memory, one by the App bundle and one by the Test bundle loaded as a "plugin" (as illustrated by the figure above)!
 
 **That's why it gets tricky…**
+
+> _(**Spoiler**: the solution is to avoid linking `OHHTTPStubs` to the test target so that it is only loaded once)_
 
 _Note that this is how Xcode Hosted Test Bundle works, and the following is true for any library you happen to link with both bundles/targets, not just `OHHTTPStubs`._
 
