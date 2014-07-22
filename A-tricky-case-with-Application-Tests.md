@@ -39,8 +39,8 @@ When using this kind of tests, you may even add `OHHTTPStubs` to your Applicatio
 When you select your application name in the drop-down menu, here is what Xcode does when you ask it to run tests:
 
 * Xcode launches the application in the Simulator
-* The `application:didFinishLaunchingWithOptions:` method of your application
-* Xcode then loads the Test bundle, like a "plugin" (in fact it uses the [OSX Plugin Architecture described here](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/LoadingCode/LoadingCode.html#//apple_ref/doc/uid/10000052-SW1)) into the app binary, then executes the Unit Tests inside the app
+* The `application:didFinishLaunchingWithOptions:` method of your application gets called as usual when the app launch
+* Xcode then loads the Test bundle, like a "plugin" (in fact it uses the [OSX Plugin Architecture described here](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/LoadingCode/LoadingCode.html#//apple_ref/doc/uid/10000052-SW1)) into the app binary — as a "dynamically loaded bundle" hosted by the app — then executes the Unit Tests inside the application.
 
 > **These tests are generally only suited for UI testing, not for logic testing**.
 
