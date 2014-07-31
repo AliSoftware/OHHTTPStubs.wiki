@@ -92,9 +92,9 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
 }
 ```
 
-#### `XCTestExpecation` Support in Xcode5
+#### `XCTestExpecation` support in Xcode5
 
-Xcode 6 is quite new (by the time I'm writing this, it is even still in Beta4) and people will probably keep using Xcode 5 for a while during the transition. And the `XCTestExpectation` feature is only available starting Xcode 6… so what about people still using Xcode 5?
+Xcode 6 is quite new (by the time I'm writing this, it is even still in Beta4) and people will probably keep using Xcode 5 for a while during the transition. But the `XCTestExpectation` feature is only available starting Xcode 6… so what about people still using Xcode 5?
 
 Well **hopefully for you, I re-implemented `XCTestExpectation` myself for those people still using Xcode 5!**
 
