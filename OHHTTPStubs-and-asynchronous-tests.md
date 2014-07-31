@@ -96,7 +96,7 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
 
 Xcode 6 is quite new (by the time I'm writing this, it is even still in Beta4) and people will probably keep using Xcode 5 for a while during the transition. But the `XCTestExpectation` feature is only available starting Xcode 6… so what about people still using Xcode 5?
 
-Well **hopefully for you, I re-implemented `XCTestExpectation` myself for those people still using Xcode 5!**
+Well **hopefully for you, I re-implemented `XCTestExpectation` myself for those of you still using Xcode 5!** (at least until the GM is out ^^)
 
 * It **only gets compiled when used in Xcode 5** (namely `__IPHONE_VERSION_MAX_ALLOWED < 80000` or `__MACOSX_VERSION_MAX_ALLOWED < 101000`); when using Xcode 6, the native, Apple's implementation is used instead
 * My implementation uses the exact same API than Xcode 6's `XCTestExpectation`, so **you won't have to change a single line of code in your unit tests when you will switch from Xcode 5 to Xcode 6**.
