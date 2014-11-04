@@ -87,7 +87,7 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
   [self waitForExpectationsWithTimeout:timeout handler:^{
     // By the time we reach this code, the while loop has exited
     // so the response has arrived or the test has timed out
-    NSAssertNotNil(data, @"Received data should not be nil");
+    NSAssertNotNil(receivedData, @"Received data should not be nil");
   }];
 }
 ```
