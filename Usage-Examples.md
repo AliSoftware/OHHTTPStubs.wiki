@@ -16,13 +16,15 @@
 
 With the code below, every network request (because you returned YES in the first block) will return a stubbed response containing the data `"Hello World!"`:
 
-    [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-        return YES; // Stub ALL requests without any condition
-    } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
-        // Stub all those requests with "Hello World!" string
-        NSData* stubData = [@"Hello World!" dataUsingEncoding:NSUTF8StringEncoding];
-        return [OHHTTPStubsResponse responseWithData:stubData statusCode:200 headers:nil];
-    }];
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+    return YES; // Stub ALL requests without any condition
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+    // Stub all those requests with "Hello World!" string
+    NSData* stubData = [@"Hello World!" dataUsingEncoding:NSUTF8StringEncoding];
+    return [OHHTTPStubsResponse responseWithData:stubData statusCode:200 headers:nil];
+}];
+```
 
 > _Note that in practice, it is not recommended to directly `return YES` in the first block and thus stub **all** requests, because third-party frameworks & SDKs (like `Crashlytics`, etc) may also send requests and you probably don't want them to receive your own stubbed response (which won't make sense for them anyway)._
 >
@@ -34,13 +36,15 @@ This is typically useful in your Unit Tests to only stub specific requests targe
 
 With the code below, only requests to the `mywebservice.com` host will be stubbed. Requests to any other host will hit the real world:
 
-    [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-        return [request.URL.host isEqualToString:@"mywebservice.com"];
-    } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
-        // Stub it with our "wsresponse.json" stub file
-        return [OHHTTPStubsResponse responseWithFileAtPath:OHPathForFileInBundle(@"wsresponse.json",nil)
-                statusCode:200 headers:@{@"Content-Type":@"text/json"}];
-    }];
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+    return [request.URL.host isEqualToString:@"mywebservice.com"];
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+    // Stub it with our "wsresponse.json" stub file
+    return [OHHTTPStubsResponse responseWithFileAtPath:OHPathForFileInBundle(@"wsresponse.json",nil)
+            statusCode:200 headers:@{@"Content-Type":@"text/json"}];
+}];
+```
 
 This example also demonstrate how to **easily return the content of a given file in your application bundle**.
 This is useful if you have all your fixtures (stubbed responses for your Unit Tests) in your Xcode project linked with your Unit Test target.
@@ -54,12 +58,14 @@ _This is useful to check that your user interface does not freeze when you have 
 
 You may use the commodity chainable setters `responseTime:` and `requestTime:responseTime:` to set those values and easily chain method calls:
 
-    [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-        return [request.URL.host isEqualToString:@"mywebservice.com"];
-    } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
-        return [[OHHTTPStubsResponse responseWithJSONObject:someDict statusCode:200 headers:nil]
-                requestTime:1.0 responseTime:3.0];
-    }];
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+    return [request.URL.host isEqualToString:@"mywebservice.com"];
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+    return [[OHHTTPStubsResponse responseWithJSONObject:someDict statusCode:200 headers:nil]
+            requestTime:1.0 responseTime:3.0];
+}];
+```
 
 `OHHTTPStubs` will wait `requestTime` before sending the `NSHTTPURLResponse`, and then start sending chunks of the stub data regularly during the period of `responseTime`, to simulate the slow network.
 
@@ -71,8 +77,10 @@ At the end, you will only have the full content of your stub data after `request
 
 You may also return a network error for your stub. For example, you can easily simulate an absence of network connection like this:
 
-    [OHHTTPStubsResponse responseWithError:[NSError errorWithDomain:NSURLErrorDomain code:kCFURLErrorNotConnectedToInternet userInfo:nil]];
-
+```objc
+NSError* notConnectedError = [NSError errorWithDomain:NSURLErrorDomain code:kCFURLErrorNotConnectedToInternet userInfo:nil];
+[OHHTTPStubsResponse responseWithError:notConnectedError];
+```
 
 ## Advanced Usage
 
@@ -100,9 +108,10 @@ OHHTTPStubsDownloadSpeedWifi   = -1500 = 1500 KB/s = 12000 kbps
 
 Example:
 
-    return [[OHHTTPStubsResponse responseWithData:nil statusCode:400 headers:nil]
-            responseTime:OHHTTPStubsDownloadSpeed3G];
-
+```objc
+return [[OHHTTPStubsResponse responseWithData:nil statusCode:400 headers:nil]
+        responseTime:OHHTTPStubsDownloadSpeed3G];
+```
 
 
 ### Stack multiple stubs and remove installed stubs
@@ -120,31 +129,39 @@ The first stub that returns `YES` for the first parameter of `stubRequestsPassin
 
 This last one is useful when using `OHHTTPStubs` in your Unit Tests, to remove all installed stubs at the end of each of your test case to avoid stubs installed in one test case to be still installed for the next test case.
 
-    - (void)tearDown
-    {
-        [super tearDown];
-        [OHHTTPStubs removeAllStubs];
-    }
+```objc
+- (void)tearDown
+{
+    [super tearDown];
+    [OHHTTPStubs removeAllStubs];
+}
+```
 
 ### Name your stubs and log their activation
 
 You can add a name of your choice to your stubs. The only purpose of this is to easily identify your stubs for debugging, like when displaying them in the console.
 
-    id<OHHTTPStubsDescriptor> stub = [OHHTTPStubs stubRequestsPassingTest:... withStubResponse:...];
-    stub.name = @"Stub for text files";
+```objc
+id<OHHTTPStubsDescriptor> stub = [OHHTTPStubs stubRequestsPassingTest:... withStubResponse:...];
+stub.name = @"Stub for text files";
+```
    
 You can even imagine applying the `.name = ...` affectation directly (if you don't need to use the returned `id<OHHTTPStubsDescriptor>` otherwise), for a more concise syntax:
 
-    [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-       ...
-    } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
-       ...
-    }].name = @"Stub for text files";
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+   ...
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+   ...
+}].name = @"Stub for text files";
+```
 
 You can then list all the installed stubs using `[OHHTTPStubs allStubs]`, which return an array of `id<OHHTTPStubsDescriptor>` objects so you can display their `name` on the console. This is useful to check that you didn't forget to remove some previous stubs that are still installed for example.
 
-You can also setup a block to execute each time a request has been stubbed, using `onStubActivation:` method, typically to log the stub being used for each request:
+You can also setup a block that gets executed each time a request has been stubbed, using `onStubActivation:` method. This is typically useful to log the stub being used for each request:
 
-    [OHHTTPStubs onStubActivation:^(NSURLRequest *request, id<OHHTTPStubsDescriptor> stub) {
-        NSLog(@"%@ stubbed by %@", request.URL, stub.name);
-    }];
+```objc
+[OHHTTPStubs onStubActivation:^(NSURLRequest *request, id<OHHTTPStubsDescriptor> stub) {
+    NSLog(@"%@ stubbed by %@", request.URL, stub.name);
+}];
+```
