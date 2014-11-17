@@ -18,7 +18,7 @@ Here is an example on how to do that to automatically associate the parameters a
 
 ### 1. Create a new `AFHTTPRequestSerializer` subclass
 
-```
+```objc
 @interface AnnotatedRequestSerializer : AFHTTPRequestSerializer @end
 @implementation AnnotatedRequestSerializer
 - (NSMutableURLRequest *)requestWithMethod:(NSString *)method
@@ -36,14 +36,14 @@ Here is an example on how to do that to automatically associate the parameters a
 
 ### 2. Use it with your `AFHTTPSessionManager`
 
-```
+```objc
 sessionMgr = [[AFHTTPSessionManager alloc] initWithBaseURL:… sessionConfiguration:…];
 sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 ```
 
 ### 3. Send your request as usual
 
-```
+```objc
 [sessionMgr POST:@"/login"
       parameters:@{ @"login":@"foo", @"password":@"bar" }
          success:…
@@ -53,7 +53,7 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 
 ### 4. Write your stubs
 
-```
+```objc
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
     NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
     // You could also query the request body if needed using the associated property too:
