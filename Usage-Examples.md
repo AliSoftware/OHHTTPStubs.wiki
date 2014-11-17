@@ -24,7 +24,7 @@ With the code below, every network request (because you returned YES in the firs
         return [OHHTTPStubsResponse responseWithData:stubData statusCode:200 headers:nil];
     }];
 
-_Note that in practice, it is not recommended to directly `return YES` in the first block: you should explicitly use a computed condition (like the example below) to be sure to only stub the requests you intend to (only stub your own requests and avoid to mistakenly stub any other network requests like ones that could be done by third-party SDKs or library you use in your project)_
+_Note that in practice, it is not recommended to directly `return YES` in the first block and thus stub **all** requests, as third-party frameworks & SDKs (like `Crashlytics`, etc) may still need to send real network data and you probably don't want them to receive your stubbed response which won't make sense for them. That's why it's preferred to explicitly use a computed condition in this first block, like in the examples below_
 
 ### Stub only requests to your WebService
 
