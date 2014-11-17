@@ -27,7 +27,7 @@ So your test framework will see that the test didn't trigger any assertion failu
 
 #### Good example (a solution before Xcode 6's `XCTestExpectation`)
 
-The correct way to write your Unit tests it thus to wait for the asynchronous request to have its response before doing any assertion on it.
+The correct way to write your Unit tests then is to wait for the asynchronous request to have its response before doing any assertion on it.
 
 Before Xcode 6, one way to do it was to make your test loop using a `while` loop — which would executes `[[NSRunLoop currentRunLoop] runUntilDate:...]` or `CFRunLoopRunInMode` to be sure the main RunLoop continue to run while we wait. And only breaks out of the loop if a flag is set to `YES` or a timeout is reached. Then in your `completionHandler`, simply set the aforementioned flag to `YES` to let the test know that it can continue and check its assertions.
 
