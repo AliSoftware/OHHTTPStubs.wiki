@@ -8,12 +8,12 @@ Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
 _Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
 so that its code (and the private API it uses) is not included in your release for the AppStore, as explained above._
 
-#### Don"t forget to remove your stubs before releasing to the AppStore
-
-`OHHTTPStubs` does not use any private API and won't gets your app rejected, but you probably don't want to ship your app to the AppStore with stubs still enabled :wink: So don't forget not to link with it in production code when you compile your final application for the AppStore.
-
-* If you only need `OHHTTPStubs` for your Unit Tests, you can only link it with your Unit Tests target (e.g. `target :UnitTests do … end` in your Podfile)
-* If you need `OHHTTPStubs` in your App Target too, you may use the new ability of CocoaPods to only activate pods for certain configurations, e.g. `pod 'OHHTTPStubs', :configuration => ['Debug']`
+> #### Don't forget to remove your stubs before releasing to the AppStore
+>
+> `OHHTTPStubs` does not use any private API and won't gets your app rejected, but you probably don't want to ship your app to the AppStore with stubs still enabled :wink: So don't forget not to link with it in production code when you compile your final application for the AppStore.
+> 
+> * If you only need `OHHTTPStubs` for your Unit Tests, you can only link it with your Unit Tests target (e.g. `target :UnitTests do … end` in your Podfile)
+> * If you need `OHHTTPStubs` in your App Target too, you may use the new ability of CocoaPods to only activate pods for certain configurations, e.g. `pod 'OHHTTPStubs', :configuration => ['Debug']`
 
 
 ## Integrating the library manually
