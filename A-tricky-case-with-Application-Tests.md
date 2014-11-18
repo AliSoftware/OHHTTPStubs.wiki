@@ -1,7 +1,3 @@
-_[See related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
-
----
-
 TL;DR: read only the "Summary of the two recommended configurations" paragraph.
 
 ---
@@ -15,6 +11,8 @@ TL;DR: read only the "Summary of the two recommended configurations" paragraph.
   * If you don't need UI testing
   * If you do need UI testing
 * A workaround if you really need it
+
+---
 
 # Two very different kind of tests
 
@@ -115,3 +113,8 @@ Class AppOHHTTPStubs = [[NSBundle mainBundle] classNamed:@"OHHTTPStubs"];
 ```
 
 Using this in the context of the code loaded by the test bundle, this `AppOHHTTPStubs` will give you access to the `OHHTTPStubs` class instance loaded by the app bundle, whereas the `OHHTTPStubs` symbol will still point to the class instance loaded by the test bundle. Therefore, you could call `[AppOHHTTPStubs removeAllStubs]` to remove all stubs that could have been setup by the code of the app like from `application:didFinishLaunchingWithOptions:`, without impacting stubs setup in your own test bundle.
+
+
+---
+
+_[See also related issue #47 where all this is discussed](https://github.com/AliSoftware/OHHTTPStubs/issues/47), especially [this comment that explains what happens when using Hosted/Application tests](https://github.com/AliSoftware/OHHTTPStubs/issues/47#issuecomment-31591595)_
