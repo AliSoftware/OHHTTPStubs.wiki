@@ -132,8 +132,8 @@ This last one is useful when using `OHHTTPStubs` in your Unit Tests, to remove a
 ```objc
 - (void)tearDown
 {
-    [super tearDown];
     [OHHTTPStubs removeAllStubs];
+    [super tearDown];
 }
 ```
 
