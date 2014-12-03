@@ -1,6 +1,7 @@
 * [Simple examples](#simple-examples)
   * [Stub all requests with some given NSData](#stub-all-requests-with-some-given-nsdata)
   * [Stub only requests to your WebService](#stub-only-requests-to-your-webservice)
+  * [Stub requests with a JSON object](stub-requests-with-a-json-object)
   * [Set request and response time](#set-request-and-response-time)
   * [Simulate a down network](#simulate-a-down-network)
 * [Advanced Usage](#advanced-usage)
@@ -49,7 +50,23 @@ With the code below, only requests to the `mywebservice.com` host will be stubbe
 This example also demonstrate how to **easily return the content of a given file in your application bundle**.
 This is useful if you have all your fixtures (stubbed responses for your Unit Tests) in your Xcode project linked with your Unit Test target.
 
-> Note: You may even put all your fixtures in a custom bundle (let's call it Fixtures.bundle) and then use the helper macros to get it: `OHPathForFileInBundle(@"wsresponse.json",OHResourceBundle(@"Fixtures"))`.
+> Note: You may even put all your fixtures in a custom bundle (let's call it `Fixtures.bundle`) and then use the helper macros to get it: `OHPathForFileInBundle(@"wsresponse.json",OHResourceBundle(@"Fixtures"))`.  
+> _Some people also like having their own macro for that, e.g. `#define fixture(x) OHPathForFileInBundle(@ #x ".json",OHResourceBundle(@"Fixtures"))` so that they can simply use `fixture(wsresponse)` in their code._
+
+### Stub requests with a JSON object
+
+As it is common for a lot of WebServices to use the JSON format in their response body, `OHHTTPStubs` comes with a convenience method (defined as a category in `OHHTTPStubs+JSON.`) to build a response from a JSON object.
+
+> In practice, this convenience method simply use `NSJSONSerialization` to transform the `NSDictionary` or `NSArray` to JSON, and automatically adds the `Content-Type: application/json` header if there is no `Content-Type` header defined.
+
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+    return [request.URL.host isEqualToString:@"mywebservice.com"];
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+    NSDictionary* obj = @{ @"key1": @"value1", @"key2": @[@"value2A", @"value2B"] };
+    return [OHHTTPStubsResponse responseWithJSONObject:obj statusCode:200 headers:nil];
+}];
+```
 
 ### Set request and response time
 
