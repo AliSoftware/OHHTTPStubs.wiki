@@ -137,7 +137,7 @@ return [[OHHTTPStubsResponse responseWithData:nil statusCode:400 headers:nil]
 
 _This may be useful to install different stubs in various places in your code, or to separate different stubbing conditions more easily. See the `OHHTTPStubsDemo` project for a typical example._
 
-When a network request is performed by the system, the **stubs are called in the reverse order that they have been added**, the last added stub having priority over the first added ones.
+When a network request is performed by the system, the **stubs are tested in the reverse order that they have been added**, the last added stub having priority over the first added ones.
 The first stub that returns `YES` for the first parameter of `stubRequestsPassingTest:withStubResponse:` is then used to reply to the request.
 
 * You can remove any given stub with the `removeStub:` method. This method takes as a parameter the `id<OHHTTPStubsDescriptor>` object returned by `stubRequestsPassingTest:withStubResponse:` (Note: this returned object is already retained by `OHHTTPStubs` while the stub is installed, **so you should keep it in a `__weak` variable** so it is properly released from memory once removed).
@@ -173,7 +173,7 @@ You can even imagine applying the `.name = ...` affectation directly (if you don
 }].name = @"Stub for text files";
 ```
 
-You can then list all the installed stubs using `[OHHTTPStubs allStubs]`, which return an array of `id<OHHTTPStubsDescriptor>` objects so you can display their `name` on the console. This is useful to check that you didn't forget to remove some previous stubs that are still installed for example.
+You can then list all the installed stubs using `[OHHTTPStubs allStubs]`, which returns an array of `id<OHHTTPStubsDescriptor>` objects so you can display their `name` on the console. This is useful to check that you didn't forget to remove some previous stubs that are still installed for example.
 
 You can also setup a block that gets executed each time a request has been stubbed, using `onStubActivation:` method. This is typically useful to log the stub being used for each request:
 
