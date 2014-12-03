@@ -1,7 +1,7 @@
 * [Simple examples](#simple-examples)
   * [Stub all requests with some given NSData](#stub-all-requests-with-some-given-nsdata)
   * [Stub only requests to your WebService](#stub-only-requests-to-your-webservice)
-  * [Stub requests with a JSON object](stub-requests-with-a-json-object)
+  * [Stub requests with a JSON object](#stub-requests-with-a-json-object)
   * [Set request and response time](#set-request-and-response-time)
   * [Simulate a down network](#simulate-a-down-network)
 * [Advanced Usage](#advanced-usage)
