@@ -42,7 +42,7 @@ With the code below, only requests to the `mywebservice.com` host will be stubbe
 } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
     // Stub it with our "wsresponse.json" stub file
     return [OHHTTPStubsResponse responseWithFileAtPath:OHPathForFileInBundle(@"wsresponse.json",nil)
-            statusCode:200 headers:@{@"Content-Type":@"text/json"}];
+            statusCode:200 headers:@{@"Content-Type":@"application/json"}];
 }];
 ```
 
