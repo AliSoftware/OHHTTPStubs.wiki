@@ -135,12 +135,13 @@ return [[OHHTTPStubsResponse responseWithData:nil statusCode:400 headers:nil]
 
 * You can call `stubRequestsPassingTest:withStubResponse:` multiple times. It will just add the stubs in an internal list of stubs.
 
-_This may be useful to install different stubs in various places in your code, or to separate different stubbing conditions more easily. See the `OHHTTPStubsDemo` project for a typical example._
+_This may be useful to install different stubs in various places in your code, or to separate different stubbing conditions more easily. See the `OHHTTPStubsDemo` project for a typical example. This may also be used for a fallback stub, as the first stub being installed will only be called if every other stub fails._
 
 When a network request is performed by the system, the **stubs are tested in the reverse order that they have been added**, the last added stub having priority over the first added ones.
 The first stub that returns `YES` for the first parameter of `stubRequestsPassingTest:withStubResponse:` is then used to reply to the request.
 
-* You can remove any given stub with the `removeStub:` method. This method takes as a parameter the `id<OHHTTPStubsDescriptor>` object returned by `stubRequestsPassingTest:withStubResponse:` (Note: this returned object is already retained by `OHHTTPStubs` while the stub is installed, **so you should keep it in a `__weak` variable** so it is properly released from memory once removed).
+
+* You can also remove any given stub with the `removeStub:` method. This method takes as a parameter the `id<OHHTTPStubsDescriptor>` object returned by `stubRequestsPassingTest:withStubResponse:` (Note: this returned object is already retained by `OHHTTPStubs` while the stub is installed, **so you should keep it in a `__weak` variable** so it is properly released from memory once removed).
 * You can remove the latest added stub with the `removeLastStub` method.
 * You can also remove all stubs at once with the `removeAllStubs` method.
 
