@@ -280,7 +280,7 @@ You can add a name of your choice to your stubs. The only purpose of this is to 
 
 ```objc
 // Objective-C
-id<OHHTTPStubsDescriptor> stub = [OHHTTPStubs stubRequestsPassingTest:… withStubResponse:…];
+__weak id<OHHTTPStubsDescriptor> stub = [OHHTTPStubs stubRequestsPassingTest:… withStubResponse:…];
 stub.name = @"Stub for text files";
 ```
 
@@ -321,7 +321,7 @@ You can also setup a block that gets executed each time a request has been stubb
 
 ```swift
 // Swift
-OHHTTPStubs.onStubActivation() { (request: NSURLRequest, stub: OHHTTPStubsDescriptor) in
+OHHTTPStubs.onStubActivation() { request, stub in
   println("\(request.URL!) stubbed by \(stub.name).")
 }
 ```
