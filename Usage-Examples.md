@@ -8,7 +8,7 @@
   * [Using download speed instead of responseTime](#using-download-speed-instead-of-responsetime)
   * [Simulate a down network](#simulate-a-down-network)
 * [Advanced Usage and Tips](#advanced-usage-and-tips)
-  * [Build the test closure/block separately](#build-the-test-closureblock-separately)
+  * [Build wrapper functions](#build-wrapper-functions)
   * [Stack multiple stubs and remove installed stubs](#stack-multiple-stubs-and-remove-installed-stubs)
   * [Name your stubs and log their activation](#name-your-stubs-and-log-their-activation)
 
@@ -191,12 +191,29 @@ return OHHTTPStubsResponse(error:notConnectedError)
 
 ## Advanced Usage and Tips
 
-### Build the test closure/block separately
+### Build wrapper functions
 
 As the test condition and/or the stubbed responses for multiple stubs can sometimes be very alike, you can create convenience functions to build them.
 
-This is easier to write in Swift, as closures are way straightforward and functions and closures are interchangeable in Swift, so you can write for example:
+This is easier to write in Swift, as closures are way straightforward and functions and closures are interchangeable in Swift
 
+#### Simple example:
+
+```swift
+func isHost(host:String) -> (NSURLRequest->Bool) {
+  return { req in req.URL?.host == host }
+}
+func fixture(filename:String, status:Int = 200) -> (NSURLRequest->OHHTTPStubsResponse) {
+  return OHHTTPStubsResponse(fileAtPath:filePath, status: status, headers: nil)
+}
+func stub(condition: NSURLRequest->Bool, stub: NSURLRequest->OHHTTPStubsResponse) {
+  OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: stub)
+}
+stub(isHost("myWebService"), fixture("foo.json"))
+stub(isHost("badWebService"), fixture("error.json", 404))
+```
+
+#### More advanced example:
 ```swift
 // Swift
 func isSearchRequest(searchTerm: String) -> (NSURLRequest->Bool) {
@@ -223,7 +240,6 @@ OHHTTPStubs.stubRequestsPassingTest(isSearchRequest("bar")) { _ in
   return OHHTTPStubsResponse(…)
 }
 ```
-
 
 ### Stack multiple stubs and remove installed stubs
 
