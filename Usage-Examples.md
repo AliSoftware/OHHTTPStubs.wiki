@@ -1,4 +1,4 @@
-* [Introduction: Reminder about Swift Closures](#introduction--reminder-about-swift-closures)
+* [Introduction: Reminder about Swift Closures](#introduction-reminder-about-swift-closures)
 * [Simple examples](#simple-examples)
   * [Stub all requests with some given NSData](#stub-all-requests-with-some-given-nsdata)
   * [Stub only requests to your WebService](#stub-only-requests-to-your-webservice)
