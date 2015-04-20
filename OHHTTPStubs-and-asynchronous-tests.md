@@ -4,7 +4,7 @@ As `OHHTTPStubs` is a library generally used in Unit Tests invoking network requ
 
 **As a consequence, you will have to ensure that your Unit Tests wait for the requests to finish** (and have their response arrived) **before performing the assertions in your Test Cases**, because otherwise your code making the assertions will execute **before** the request had time to get its response.
 
-#### Bad example: when you don't wait for the async operation
+## Bad solution: when you don't wait for the async operation
 
 For example, **this won't work**, because `sendAsynchronousRequest:queue:completionHandler:` will return immediately (triggering the networking request in the background) and thus the `testFoo` method will reach its end before the `completionHandler` block had time to be called.
 
@@ -25,7 +25,7 @@ So your test framework will see that the test didn't trigger any assertion failu
 }
 ```
 
-#### The solution: use `XCTestExpectation`
+## The solution: use `XCTestExpectation`
 
 With Xcode 6, XCTest now has a new feature, called `XCTestExpectation`, just to do that and to handle testing in asynchronous code. [Mattt even talks about it here in one of its great NSHipster's articles](http://nshipster.com/xctestcase/).
 
@@ -36,6 +36,8 @@ The idea behind this is to:
 * In your `completionHandler` or whatever method your asynchronous operation calls when it finishes, call `fulfill` on the previously created `XCTestExpectation` object to mark it as… fulfilled.
 
 Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait for all previously-declared expectations to be fulfilled, or for the timeout to be reached, and call the block passed to its `handler:` parameter (if one has been provided). It will also automatically fail if there was some expectations left unfulfilled when the timeout was reached.
+
+#### Objective-C
 
 ```objc
 - (void)testFoo
@@ -55,11 +57,32 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
   [self waitForExpectationsWithTimeout:timeout handler:^{
     // By the time we reach this code, the while loop has exited
     // so the response has arrived or the test has timed out
-    NSAssertNotNil(receivedData, @"Received data should not be nil");
+    XCTAssertNotNil(receivedData, @"Received data should not be nil");
   }];
 }
 ```
 
-#### Common errors when not handling async tests properly
+#### Swift
+
+```swift
+func testFoo() {
+  let request = NSURLRequest(...)
+  let responseArrived = self.expectationWithDescription("response of async request has arrived")
+  var receivedData: NSData?
+  NSURLConnection.sendAsynchronousRequest(request, queue: NSOperationQueue.mainQueue()) {
+    (response: NSURLResponse!, data: NSData!, error: NSError!) in
+    receivedData = data
+    responseArrived.fulfill()
+  }
+    
+  self.waitForExpectationsWithTimeout(timeout) { err in
+    // By the time we reach this code, the while loop has exited
+    // so the response has arrived or the test has timed out
+    XCTAssertNotNil(receivedData, "Received data should not be nil")
+  }
+}
+```
+
+## Common errors when not handling async tests properly
 
 To end this article, one common error you may see if you `[OHHTTPStubs removeAllStubs]` at the end of your Unit Tests (for example in the `tearDown` method), but failed to wait for your asynchronous test to have a response before letting the test case end. In that case, you may encounter [the issue described here](https://github.com/AliSoftware/OHHTTPStubs/wiki/Remove-stubs-after-each-test#warning). Be aware that when having this error, it probably means that you forgot to wait for your asynchronous operations to finish!
