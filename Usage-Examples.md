@@ -193,9 +193,7 @@ return OHHTTPStubsResponse(error:notConnectedError)
 
 ### Build wrapper functions
 
-As the test condition and/or the stubbed responses for multiple stubs can sometimes be very alike, you can create convenience functions to build them.
-
-This is easier to write in Swift, as closures are way straightforward and functions and closures are interchangeable in Swift
+Swift has generally a functional approach, and some people prefers global functions as long ObjC-like method names. But as functions and closures are interchangeable in Swift, it is very easy to write some wrapper functions if you feel like having a simpler API for your Swift code
 
 #### Simple example:
 
@@ -204,16 +202,19 @@ func isHost(host:String) -> (NSURLRequest->Bool) {
   return { req in req.URL?.host == host }
 }
 func fixture(filename:String, status:Int = 200) -> (NSURLRequest->OHHTTPStubsResponse) {
-  return OHHTTPStubsResponse(fileAtPath:filePath, status: status, headers: nil)
+  let filePath = OHFilePath(filename, self.dynamicType)
+  return { _ in OHHTTPStubsResponse(fileAtPath:filePath, status: status, headers: nil) }
 }
-func stub(condition: NSURLRequest->Bool, stub: NSURLRequest->OHHTTPStubsResponse) {
-  OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: stub)
+func stub(condition: NSURLRequest->Bool, response: NSURLRequest->OHHTTPStubsResponse) {
+  OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: response)
 }
+
 stub(isHost("myWebService"), fixture("foo.json"))
 stub(isHost("badWebService"), fixture("error.json", 404))
 ```
 
 #### More advanced example:
+
 ```swift
 // Swift
 func isSearchRequest(searchTerm: String) -> (NSURLRequest->Bool) {
