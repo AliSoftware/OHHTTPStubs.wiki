@@ -8,7 +8,7 @@
   * [Using download speed instead of responseTime](#using-download-speed-instead-of-responsetime)
   * [Simulate a down network](#simulate-a-down-network)
 * [Advanced Usage and Tips](#advanced-usage-and-tips)
-  * [Build the test closure/block separately](#build-the-test-closure-block-separately)
+  * [Build the test closure/block separately](#build-the-test-closureblock-separately)
   * [Stack multiple stubs and remove installed stubs](#stack-multiple-stubs-and-remove-installed-stubs)
   * [Name your stubs and log their activation](#name-your-stubs-and-log-their-activation)
 
