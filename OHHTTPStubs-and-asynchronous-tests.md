@@ -25,39 +25,7 @@ So your test framework will see that the test didn't trigger any assertion failu
 }
 ```
 
-#### Good example (a solution before Xcode 6's `XCTestExpectation`)
-
-The correct way to write your Unit tests then is to wait for the asynchronous request to have its response before doing any assertion on it.
-
-Before Xcode 6, one way to do it was to make your test loop using a `while` loop — which would executes `[[NSRunLoop currentRunLoop] runUntilDate:...]` or `CFRunLoopRunInMode` to be sure the main RunLoop continue to run while we wait. And only breaks out of the loop if a flag is set to `YES` or a timeout is reached. Then in your `completionHandler`, simply set the aforementioned flag to `YES` to let the test know that it can continue and check its assertions.
-
-```objc
-- (void)testFoo
-{
-  NSURLRequest* request = ...
-  __block BOOL responseArrived = NO;
-  __block NSData* receivedData = nil;
-  [NSURLConnection sendAsynchronousRequest:request
-                                     queue:[NSOperationQueue mainQueue]
-                         completionHandler:^(NSURLResponse* response, NSData* data, NSError* error)
-   {
-     receivedData = data;
-     responseArrived = YES;
-   }
-  ];
-
-  // Wait for the asynchronous code to finish and for completionHandler block to be called… or timeout
-  NSDate* timeoutDate = [NSDate dateWithTimeIntervalSinceNow:timeout];
-  while (!responseArrived && ([timeoutDate timeIntervalSinceNow]>0))
-    CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.01, YES);
-
-  // By the time we reach this code, the while loop has exited
-  // so the response has arrived or the test has timed out
-  NSAssertNotNil(data, @"Received data should not be nil");
-}
-```
-
-#### A nice solution with the brand new Xcode 6's `XCTestExpectation`
+#### The solution: use `XCTestExpectation`
 
 With Xcode 6, XCTest now has a new feature, called `XCTestExpectation`, just to do that and to handle testing in asynchronous code. [Mattt even talks about it here in one of its great NSHipster's articles](http://nshipster.com/xctestcase/).
 
@@ -91,17 +59,6 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
   }];
 }
 ```
-
-#### `XCTestExpecation` support in Xcode5
-
-Xcode 6 is quite new (by the time I'm writing this, it is even still in Beta4) and people will probably keep using Xcode 5 for a while during the transition. But the `XCTestExpectation` feature is only available starting Xcode 6… so what about people still using Xcode 5?
-
-Well **hopefully for you, I re-implemented `XCTestExpectation` myself for those of you still using Xcode 5!** (at least until the GM is out ^^)
-
-* It **only gets compiled when used in Xcode 5** (`XCODE_MAJOR_VERSION < 6`); when using Xcode 6, the native, Apple's implementation is used instead
-* My implementation uses the exact same API than Xcode 6's `XCTestExpectation`, so **you won't have to change a single line of code in your unit tests when you switch from Xcode 5 to Xcode 6**.
-
-Feel free to use it in your own Unit Tests if you want to take advantage of this nice `XCTestExpectation` API early on (and to be ready to migrate to Xcode 6 transparently when ready)! — _and don't hesitate to drop me a line to let me know if it was useful to you ;)_
 
 #### Common errors when not handling async tests properly
 
