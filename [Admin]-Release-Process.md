@@ -38,8 +38,8 @@ In the [Release tab of GitHub](https://github.com/AliSoftware/OHHTTPStubs/releas
 
 ### Ensure it still works for Carthage
 
-Run `carthage build --no-skip-current` to build the framework using Carthage ([WIP](https://github.com/AliSoftware/OHHTTPStubs/issues/102), not tested yet)
+Run `carthage build --no-skip-current` to build the framework using Carthage
 
 ### Publish the zipped carthage Archive to GitHub Release
 
-Use `carthage archive OHHTTPStubs` to create the archive and attache it to the GitHub release ([WIP](https://github.com/AliSoftware/OHHTTPStubs/issues/102), not tested yet)
+Use `carthage archive OHHTTPStubs` to create the archive and attache it to the GitHub release
