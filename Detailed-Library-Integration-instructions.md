@@ -5,7 +5,7 @@
 The recommended way to integrate `OHHTTPStubs` in your project is using [CocoaPods](http://cocoapods.org/).
 Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
 
-_Reminder: You probably don't want to keep your stubs when releasing for the AppStore, so be careful to only include it in your test targets, or only use its symbols in `#if DEBUG` portions to avoid your AppStore version to still be stubbed 😉 See below for details._
+> _Reminder: You probably don't want to keep your stubs when releasing for the AppStore, so be careful to only include it in your test targets, or only use its symbols in `#if DEBUG` portions to avoid your AppStore version to still be stubbed 😉 See below for details._
 
 ## Integrating the library manually
 
