@@ -5,8 +5,7 @@
 The recommended way to integrate `OHHTTPStubs` in your project is using [CocoaPods](http://cocoapods.org/).
 Simply add the `pod OHHTTPStubs` line in your Podfile and you are good to go.
 
-_Be careful anyway to include it only in your test targets, or only use its symbols in `#if DEBUG` portions,
-so that its code (and the private API it uses) is not included in your release for the AppStore, as explained above._
+_Reminder: You probably don't want to keep your stubs when releasing for the AppStore, so be careful to only include it in your test targets, or only use its symbols in `#if DEBUG` portions to avoid your AppStore version to still be stubbed 😉 See below for details._
 
 ## Integrating the library manually
 
@@ -58,4 +57,3 @@ If you get an "unrecognised selector sent to instance" runtime error when callin
  
  * If you only need `OHHTTPStubs` for your Unit Tests, you can only link it with your Unit Tests target (e.g. `target :UnitTests do … end` in your Podfile)
  * If you need `OHHTTPStubs` in your App Target too, you may use the new ability of CocoaPods to only activate pods for certain configurations, e.g. `pod 'OHHTTPStubs', :configuration => ['Debug']`
-
