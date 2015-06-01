@@ -41,9 +41,9 @@ With the code below, only network requests to host `"mywebservice.com"` will be 
 
 ```swift
 // Swift
-OHHTTPStubs.stubRequestsPassingTest({
+OHHTTPStubs.stubRequestsPassingTest({ request in
   return request.URL!.host == "mywebservice.com"
-}, withStubResponse:{
+}, withStubResponse: { _ in
   let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
   return OHHTTPStubsResponse(data: stubData, statusCode:200, headers:nil)
 })
