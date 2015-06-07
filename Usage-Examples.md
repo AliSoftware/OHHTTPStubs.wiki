@@ -198,14 +198,14 @@ Swift has generally a functional approach, and some people prefers global functi
 #### Simple example:
 
 ```swift
-func isHost(host:String) -> (NSURLRequest->Bool) {
+func isHost(host: String) -> (NSURLRequest -> Bool) {
   return { req in req.URL?.host == host }
 }
-func fixture(filename:String, status:Int = 200) -> (NSURLRequest->OHHTTPStubsResponse) {
+func fixture(filename: String, status: Int = 200) -> (NSURLRequest -> OHHTTPStubsResponse) {
   let filePath = OHPathForFile(filename, self.dynamicType)
-  return { _ in OHHTTPStubsResponse(fileAtPath:filePath, statusCode: status, headers: nil) }
+  return { _ in OHHTTPStubsResponse(fileAtPath: filePath, statusCode: status, headers: nil) }
 }
-func stub(condition: NSURLRequest->Bool, response: NSURLRequest->OHHTTPStubsResponse) {
+func stub(condition: NSURLRequest -> Bool, response: NSURLRequest -> OHHTTPStubsResponse) {
   OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: response)
 }
 
@@ -217,7 +217,7 @@ stub(isHost("badWebService"), fixture("error.json", 404))
 
 ```swift
 // Swift
-func isSearchRequest(searchTerm: String) -> (NSURLRequest->Bool) {
+func isSearchRequest(searchTerm: String) -> (NSURLRequest -> Bool) {
   return { request in
     let components = NSURLComponents(URL: request.URL!, resolvingAgainstBaseURL: true)
     if components?.host == "mywebservice.com" && components?.path == "/api/search" {
