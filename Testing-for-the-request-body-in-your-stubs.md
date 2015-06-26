@@ -7,7 +7,7 @@ Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStu
 ## A Transparent Workaround
 Open and then drain the `HTTPBodyStream`. You've just recovered the `HTTPBody` as a big bag o' bytes!
 
-If you're pulling in JSON, this gets even easier: `open` the stream, then call `+[NSJSONSerialization JSONObjectWithStream:options:error:`. The deserializer will take care of draining the stream and spitting out JSON for you.
+If you're pulling in JSON, this gets even easier: `open` the stream, then call `+[NSJSONSerialization JSONObjectWithStream:options:error:]`. The deserializer will take care of draining the stream and spitting out JSON for you.
 
 ## The workaround
 
