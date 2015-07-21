@@ -201,9 +201,9 @@ Swift has generally a functional approach, and some people prefers global functi
 func isHost(host: String) -> (NSURLRequest -> Bool) {
   return { req in req.URL?.host == host }
 }
-func fixture(filename: String, status: Int = 200) -> (NSURLRequest -> OHHTTPStubsResponse) {
+func fixture(filename: String, status: Int32 = 200) -> (NSURLRequest -> OHHTTPStubsResponse) {
   let filePath = OHPathForFile(filename, self.dynamicType)
-  return { _ in OHHTTPStubsResponse(fileAtPath: filePath, statusCode: status, headers: nil) }
+  return { _ in OHHTTPStubsResponse(fileAtPath: filePath!, statusCode: status, headers: nil) }
 }
 func stub(condition: NSURLRequest -> Bool, response: NSURLRequest -> OHHTTPStubsResponse) {
   OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: response)
