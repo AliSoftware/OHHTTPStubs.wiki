@@ -42,4 +42,4 @@ Run `carthage build --no-skip-current` to build the framework using Carthage
 
 ### Publish the zipped carthage Archive to GitHub Release
 
-Use `carthage archive OHHTTPStubs` to create the archive and attach it to the GitHub release
+Use `carthage archive OHHTTPStubs` to create the archive, then attach it to the GitHub release
