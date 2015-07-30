@@ -1,6 +1,6 @@
 When you use `OHHTTPStubs` to stub network requests for your Unit Tests, keep in mind that each stub that you may add in a test case is still in place when the next test executes.
 
-**This is the reason why I strongly suggest to remove all stubs after each of your test case to** be sure they don't interfere with other test cases.
+**This is the reason why I strongly suggest to remove all stubs after each of your test cases to** be sure they don't interfere with other test cases.
 
 You may do this by **calling `[OHHTTPStubs removeAllStubs]` either in `-(void)setUp` (executed before each test case) or `-(void)tearDown` (executed after each test case)** if you use OCUnit or XCTest.
 
