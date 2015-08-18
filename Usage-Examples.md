@@ -22,6 +22,8 @@ If you use `OHHTTPStubs` in Swift, here is a quick reminder about tricks that ca
 * If the closure is short, we can use [shorthand argument names](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html#//apple_ref/doc/uid/TP40014097-CH11-ID100).
 * If a parameter is unused in the body of the closure, we can use the anonymous variable `_` as the parameter name instead, to tell Swift not to bother about this parameter.
 
+> Note: As of Xcode 7b5, it seems that you now need to explicitly `return` an `ObjCBool` (and not a Swift `Bool`) from the test block (Xcode 7b5 exposes the return type as `ObjCBool` now and not as `Bool`, and is not able to automatically cast it for you). So you'll need to wrap the returned boolean value into `ObjCBool(…)` to return the proper type. I hope this will be fixed in future betas of Xcode 7 (the future Swift wrappers — see issue #111 — should hopefully mask all that for you)
+
 ## Simple examples
 
 ### Stub requests with some given NSData
@@ -42,7 +44,7 @@ With the code below, only network requests to host `"mywebservice.com"` will be 
 ```swift
 // Swift
 OHHTTPStubs.stubRequestsPassingTest({ request in
-  return request.URL!.host == "mywebservice.com"
+  return ObjCBool(request.URL!.host == "mywebservice.com")
 }, withStubResponse: { _ in
   let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
   return OHHTTPStubsResponse(data: stubData, statusCode:200, headers:nil)
@@ -72,7 +74,7 @@ This is useful if you have added all your fixtures (stubbed responses for your U
 ```swift
 // Swift
 // Note: Here we introduce the use of the shorthand parameter $0 for the first closure
-OHHTTPStubs.stubRequestsPassingTest({$0.URL!.host == "mywebservice.com"}) { request in
+OHHTTPStubs.stubRequestsPassingTest({ ObjCBool($0.URL!.host == "mywebservice.com")}) { request in
   // Stub it with our "wsresponse.json" stub file
   return OHHTTPStubsResponse(fileAtPath:OHPathForFile("wsresponse.json", self.dynamicType)!
     statusCode:200 headers:["Content-Type":@"application/json"])
@@ -104,7 +106,7 @@ _In the following example, in addition to using shorthand parameter `$0` in the 
 ```swift
 // Swift
 // Note: Here we introduce the anonymous parameter '_' in the second closure (as its NSURLRequest parameter is unused in our code)
-OHHTTPStubs.stubRequestsPassingTest({$0.URL!.host == "mywebservice.com"}) { _ in
+OHHTTPStubs.stubRequestsPassingTest({ObjCBool($0.URL!.host == "mywebservice.com")}) { _ in
   let obj = ["key1:"value1", "key2":["value2A","value2B"]]
   return OHHTTPStubsResponse(JSONObject: obj, statusCode: 200, headers: nil)
 }
@@ -131,7 +133,7 @@ You may use the commodity chainable setters `responseTime:` and `requestTime:res
 
 ```swift
 // Swift
-OHHTTPStubs.stubRequestspassingTest({$0.URL!.host == "mywebservice.com"}) { _ in
+OHHTTPStubs.stubRequestspassingTest({ObjCBool($0.URL!.host == "mywebservice.com")}) { _ in
   return OHHTTPStubsResponse(JSONObject:someDict, statusCode:200, headers:nil)
     .requestTime(1.0, responseTime: 3.0)
 }
@@ -199,14 +201,14 @@ Swift has generally a functional approach, and some people prefers global functi
 
 ```swift
 func isHost(host: String) -> (NSURLRequest -> Bool) {
-  return { req in req.URL?.host == host }
+  return { req in ObjCBool(req.URL?.host == host) }
 }
 func fixture(filename: String, status: Int32 = 200) -> (NSURLRequest -> OHHTTPStubsResponse) {
   let filePath = OHPathForFile(filename, self.dynamicType)
   return { _ in OHHTTPStubsResponse(fileAtPath: filePath!, statusCode: status, headers: nil) }
 }
 func stub(condition: NSURLRequest -> Bool, response: NSURLRequest -> OHHTTPStubsResponse) {
-  OHHTTPStubs.stubRequestsPassingTest(condition, withStubResponse: response)
+  OHHTTPStubs.stubRequestsPassingTest({ ObjCBool(condition($0)) }, withStubResponse: response)
 }
 
 stub(isHost("myWebService"), fixture("foo.json"))
@@ -224,9 +226,9 @@ func isSearchRequest(searchTerm: String) -> (NSURLRequest -> Bool) {
       let queryItems = components?.queryItems as! [NSURLQueryItem]?
       // Search the Query items for value of the first "q=…" parameter
       let q = queryItems?.filter { $0.name == "q" }.first?.value
-      return q == searchTerm // Only true if the value of "q=…" is the searchTerm
+      return ObjCBool(q == searchTerm) // Only true if the value of "q=…" is the searchTerm
     } else {
-      return false // Not even a "mywebservice.com/api/search" request
+      return ObjCBool(false) // Not even a "mywebservice.com/api/search" request
     }
   }
 }
