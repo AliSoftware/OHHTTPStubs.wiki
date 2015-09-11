@@ -185,7 +185,7 @@ return [OHHTTPStubsResponse responseWithError:notConnectedError];
 
 ```swift
 // Swift
-let notConnectedError = NSError(domain:NSURLErrorDomain, code:kCFURLErrorNotConnectedToInternet, userInfo:nil)
+let notConnectedError = NSError(domain:NSURLErrorDomain, code:Int(CFNetworkErrors.CFURLErrorNotConnectedToInternet.rawValue), userInfo:nil)
 return OHHTTPStubsResponse(error:notConnectedError)
 ```
 
