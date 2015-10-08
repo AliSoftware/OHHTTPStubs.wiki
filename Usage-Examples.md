@@ -45,7 +45,7 @@ OHHTTPStubs.stubRequestsPassingTest({ request in
   return request.URL!.host == "mywebservice.com"
 }, withStubResponse: { _ in
   let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
-  return OHHTTPStubsResponse(data: stubData, statusCode:200, headers:nil)
+  return OHHTTPStubsResponse(data: stubData!, statusCode:200, headers:nil)
 })
 ```
 
