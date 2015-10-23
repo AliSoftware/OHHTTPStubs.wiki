@@ -105,7 +105,7 @@ _In the following example, in addition to using shorthand parameter `$0` in the 
 // Swift
 // Note: Here we introduce the anonymous parameter '_' in the second closure (as its NSURLRequest parameter is unused in our code)
 OHHTTPStubs.stubRequestsPassingTest({ $0.URL!.host == "mywebservice.com" }) { _ in
-  let obj = ["key1:"value1", "key2":["value2A","value2B"]]
+  let obj = ["key1":"value1", "key2":["value2A","value2B"]]
   return OHHTTPStubsResponse(JSONObject: obj, statusCode: 200, headers: nil)
 }
 ```
