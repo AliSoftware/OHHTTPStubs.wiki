@@ -2,7 +2,7 @@ Here are a memo to steps needed to release a new version:
 
 ### Ensure tests pass / CI is OK
 
-Ensure that Travis-CI is all-green and that all Unit Tests pass for both iOS and OSX.
+Ensure that Travis-CI is all-green and that all Unit Tests pass for iOS, tvOS and OSX.
 
 One can even run Unit Tests locally especially test them against older iOS SDKs (Travis-CI don't support older SDKs and older versions of Xcode so we can't make it run the tests on iOS7 Simulators for example)
 
