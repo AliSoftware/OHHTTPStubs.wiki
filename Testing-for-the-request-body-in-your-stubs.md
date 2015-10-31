@@ -4,11 +4,6 @@
 
 Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStubs stubRequestsPassingTest:withStubResponse:]`** as the `HTTPBody` property will return `nil` at that time.
 
-## A Transparent Workaround
-Open and then drain the `HTTPBodyStream`. You've just recovered the `HTTPBody` as a big bag o' bytes!
-
-If you're pulling in JSON, this gets even easier: `open` the stream, then call `+[NSJSONSerialization JSONObjectWithStream:options:error:]`. The deserializer will take care of draining the stream and spitting out JSON for you.
-
 ## The workaround
 
 A nice workaround is to use `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate arbitrary key/value pairs to your `NSURLRequests` that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
