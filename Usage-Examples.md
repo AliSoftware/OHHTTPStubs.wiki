@@ -8,7 +8,7 @@
   * [Using download speed instead of responseTime](#using-download-speed-instead-of-responsetime)
   * [Simulate a down network](#simulate-a-down-network)
 * [Advanced Usage and Tips](#advanced-usage-and-tips)
-  * [Build wrapper functions](#build-wrapper-functions)
+  * [Different responses for each call](#different-responses-for-each-call)
   * [Stack multiple stubs and remove installed stubs](#stack-multiple-stubs-and-remove-installed-stubs)
   * [Name your stubs and log their activation](#name-your-stubs-and-log-their-activation)
 
@@ -41,9 +41,7 @@ With the code below, only network requests to host `"mywebservice.com"` will be 
 
 ```swift
 // Swift
-OHHTTPStubs.stubRequestsPassingTest({ request in
-  return request.URL!.host == "mywebservice.com"
-}, withStubResponse: { _ in
+stub(isHost("mywebservice.com") { _ in
   let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
   return OHHTTPStubsResponse(data: stubData!, statusCode:200, headers:nil)
 })
@@ -191,54 +189,43 @@ return OHHTTPStubsResponse(error:notConnectedError)
 
 ## Advanced Usage and Tips
 
-### Build wrapper functions
+### Different responses for each call
 
-Swift has generally a functional approach, and some people prefers global functions as long ObjC-like method names. But as functions and closures are interchangeable in Swift, it is very easy to write some wrapper functions if you feel like having a simpler API for your Swift code
+Remember that the response block is a block so you can do anything you like in there. One useful thing to do could be to return different responses depending on several conditions.
 
-#### Simple example:
+One typical use case for that is to simulate one or multiple failures before finally succeeding.
+For example, one could return a failure response for the first 3 times the method is called, then a success the 4th time. Of course, you can imagine whatever other scenario you like, for example returning a network error the first time, then a 404 the next, then a 200.
 
-```swift
-func isHost(host: String) -> (NSURLRequest -> Bool) {
-  return { req in req.URL?.host == host }
-}
-func fixture(filename: String, status: Int32 = 200) -> (NSURLRequest -> OHHTTPStubsResponse) {
-  let filePath = OHPathForFile(filename, self.dynamicType)
-  return { _ in OHHTTPStubsResponse(fileAtPath: filePath!, statusCode: status, headers: nil) }
-}
-func stub(condition: NSURLRequest -> Bool, response: NSURLRequest -> OHHTTPStubsResponse) {
-  OHHTTPStubs.stubRequestsPassingTest({ condition($0) }, withStubResponse: response)
-}
-
-stub(isHost("myWebService"), fixture("foo.json"))
-stub(isHost("badWebService"), fixture("error.json", 404))
+```objc
+// Objective-C
+__block NSUInteger callCount = 0;
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+   ...
+} withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
+  if (callCount++ < 2) {
+    // Return an error the first two times
+    NSError* notConnectedError = [NSError errorWithDomain:NSURLErrorDomain code:kCFURLErrorNotConnectedToInternet userInfo:nil];
+    return [OHHTTPStubsResponse responseWithError:notConnectedError];
+  } else {
+    // Return actual data afterwards
+    NSData* stubData = [@"Hello World!" dataUsingEncoding:NSUTF8StringEncoding];
+    return [OHHTTPStubsResponse responseWithData:stubData statusCode:200 headers:nil];
+  }
+}];
 ```
-
-#### More advanced example:
 
 ```swift
 // Swift
-func isSearchRequest(searchTerm: String) -> (NSURLRequest -> Bool) {
-  return { request in
-    let components = NSURLComponents(URL: request.URL!, resolvingAgainstBaseURL: true)
-    if components?.host == "mywebservice.com" && components?.path == "/api/search" {
-      let queryItems = components?.queryItems as! [NSURLQueryItem]?
-      // Search the Query items for value of the first "q=…" parameter
-      let q = queryItems?.filter { $0.name == "q" }.first?.value
-      return q == searchTerm // Only true if the value of "q=…" is the searchTerm
-    } else {
-      return false // Not even a "mywebservice.com/api/search" request
-    }
+var callCounter = 0
+stub(…) {
+  callCounter += 1
+  if callCounter < 2 {
+    let notConnectedError = NSError(domain:NSURLErrorDomain, code:Int(CFNetworkErrors.CFURLErrorNotConnectedToInternet.rawValue), userInfo:nil)
+    return OHHTTPStubsResponse(error:notConnectedError)
+  } else {
+    let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
+    return OHHTTPStubsResponse(data: stubData!, statusCode:200, headers:nil)
   }
-}
-
-// Stub search requests for "?q=foo" with a given stub
-OHHTTPStubs.stubRequestsPassingTest(isSearchRequest("foo")) { _ in
-  return OHHTTPStubsResponse(…)
-}
-
-// Stub search requests for "?q=bar" with another stub
-OHHTTPStubs.stubRequestsPassingTest(isSearchRequest("bar")) { _ in
-  return OHHTTPStubsResponse(…)
 }
 ```
 
@@ -286,7 +273,7 @@ stub.name = @"Stub for text files";
 
 ```swift
 // Swift
-weak var stub = OHHTTPStubs.stubRequestsPassingTest(…) { … }
+weak var stub = stub(…) { … }
 stub.name = "Stub for text files"
 ```
    
@@ -303,7 +290,7 @@ You can even imagine applying the `.name = ...` affectation directly (if you don
 
 ```swift
 // Swift
-OHHTTPStubs.stubRequestsPassingTest(…) { _ in
+stub(…) { _ in
   …
 }.name = "Stub for text files"
 ```
