@@ -14,13 +14,18 @@
 
 ---
 
-## Introduction: Reminder about Swift Closures
+## Introduction: Note about Swift
 
-If you use `OHHTTPStubs` in Swift, here is a quick reminder about tricks that can be used when using Swift closures.
+If you use `OHHTTPStubs` in Swift, you can either use the ObjC API as-is, like `OHHTTPStubs.stubRequestsPassingTest(,withStubResponse:)`, or use the [Swift helper methods](https://github.com/AliSoftware/OHHTTPStubs/blob/master/OHHTTPStubs/Sources/Swift/OHHTTPStubsSwift.swift) provided by the `OHHTTPStubs/Swift` subspec.
 
-* If the last parameter of a Swift function is a closure, we can use [trailing closures](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html#//apple_ref/doc/uid/TP40014097-CH11-ID102). Throughout the following examples, we will use that a lot for the last parameter of `OHHTTPStubs.stubRequestsPassingTest(,withStubResponse:)`, calling it as `OHHTTPStubs.stubRequestsPassingTest(…) { /* stub response block */ }` which is more readable.
-* If the closure is short, we can use [shorthand argument names](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html#//apple_ref/doc/uid/TP40014097-CH11-ID100).
-* If a parameter is unused in the body of the closure, we can use the anonymous variable `_` as the parameter name instead, to tell Swift not to bother about this parameter.
+I strongly suggest that you use the Swift helper methods, because they provide an API that is more idiomatic to Swift, taking advantage of trailing closures, functions and closures being interchangeable, and function operators.
+
+For example, using the Swift helper methods, you can:
+
+* use `stub(conditionClosure, response: responseClosure)` to create a stub, which is just a wrapper around a call to `OHHTTPStubs.stubRequestsPassingTest(conditionClosure, withStubResponse: responseClosure)`, just shorter.
+* take advantage of the trailing closure syntax, by doing `stub({ req in someConditionOnReq }) { req in responseBlockCode }`
+* use the `isHost(host)`, `isScheme(scheme)`, etc helpers that generate common closures to be used as the condition closure. You can for example use `stub(isHost("mywebservice.com")) { req in … }` to stub only requests which host match `"mywebservice.com"`. `isHost(host)` returns a closure that returns true if `req.URL?.host == host`.
+* combine those to generate more complex condition closures, like `isScheme("http") && isHost("mywebservice.com") && isPath("/foo/bar")`
 
 ## Simple examples
 
@@ -41,7 +46,7 @@ With the code below, only network requests to host `"mywebservice.com"` will be 
 
 ```swift
 // Swift
-stub(isHost("mywebservice.com") { _ in
+stub(isHost("mywebservice.com")) { _ in
   let stubData = "Hello World!".dataUsingEncoding(NSUTF8StringEncoding)
   return OHHTTPStubsResponse(data: stubData!, statusCode:200, headers:nil)
 })
@@ -70,7 +75,7 @@ This is useful if you have added all your fixtures (stubbed responses for your U
 ```swift
 // Swift
 // Note: Here we introduce the use of the shorthand parameter $0 for the first closure
-OHHTTPStubs.stubRequestsPassingTest({ $0.URL!.host == "mywebservice.com" }) { request in
+stub(isHost("mywebservice.com")) { request in
   // Stub it with our "wsresponse.json" stub file
   return OHHTTPStubsResponse(fileAtPath:OHPathForFile("wsresponse.json", self.dynamicType)!
     statusCode:200 headers:["Content-Type":@"application/json"])
@@ -102,7 +107,7 @@ _In the following example, in addition to using shorthand parameter `$0` in the 
 ```swift
 // Swift
 // Note: Here we introduce the anonymous parameter '_' in the second closure (as its NSURLRequest parameter is unused in our code)
-OHHTTPStubs.stubRequestsPassingTest({ $0.URL!.host == "mywebservice.com" }) { _ in
+stub(isHost("mywebservice.com")) { _ in
   let obj = ["key1":"value1", "key2":["value2A","value2B"]]
   return OHHTTPStubsResponse(JSONObject: obj, statusCode: 200, headers: nil)
 }
@@ -129,7 +134,7 @@ You may use the commodity chainable setters `responseTime:` and `requestTime:res
 
 ```swift
 // Swift
-OHHTTPStubs.stubRequestspassingTest({ $0.URL!.host == "mywebservice.com" }) { _ in
+stub(isHost("mywebservice.com")) { _ in
   return OHHTTPStubsResponse(JSONObject:someDict, statusCode:200, headers:nil)
     .requestTime(1.0, responseTime: 3.0)
 }
