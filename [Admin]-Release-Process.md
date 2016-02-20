@@ -12,14 +12,16 @@ Edit the `CHANGELOG.md` file to list all the changes.
 
 ### Bump the lib version
 
-Bump the `s.version` field of the `OHHTTPStubs.podspec` file.  
+* Bump the `s.version` field of the `OHHTTPStubs.podspec` file.  
 _Note: You may use `pod lib lint` to check that the podspec is still valid at that point._
+
+* Don't also forget to **change the `CURRENT_PROJECT_VERSION` project build setting** in `OHHTTPStubs/OHHTTPStubs.xcodeproj`
 
 ### Ensure Example projects still work
 
 For each Example project (`Examples/ObjC` and `Examples/Swift`):
 
-* Go in the example project's directory and run `pod update` to ensure the example include the latest version
+* Go in the example project's directory and run `pod install` to ensure the example include the latest version
 * Run the example and ensure it still works properly
 
 ### Add a tag
