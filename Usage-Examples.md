@@ -207,7 +207,7 @@ __block NSUInteger callCount = 0;
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
    ...
 } withStubResponse:^OHHTTPStubsResponse*(NSURLRequest *request) {
-  if (callCount++ < 2) {
+  if (++callCount <= 2) {
     // Return an error the first two times
     NSError* notConnectedError = [NSError errorWithDomain:NSURLErrorDomain code:kCFURLErrorNotConnectedToInternet userInfo:nil];
     return [OHHTTPStubsResponse responseWithError:notConnectedError];
@@ -224,7 +224,7 @@ __block NSUInteger callCount = 0;
 var callCounter = 0
 stub(…) {
   callCounter += 1
-  if callCounter < 2 {
+  if callCounter <= 2 {
     let notConnectedError = NSError(domain:NSURLErrorDomain, code:Int(CFNetworkErrors.CFURLErrorNotConnectedToInternet.rawValue), userInfo:nil)
     return OHHTTPStubsResponse(error:notConnectedError)
   } else {
