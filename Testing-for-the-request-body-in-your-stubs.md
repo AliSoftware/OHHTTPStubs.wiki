@@ -16,7 +16,7 @@ This property is provided as an extension/category on the `NSURLRequest` class w
 
 ```objc
 #import <OHHTTPStubs/NSURLRequest+HTTPBodyTesting.h>
-// …
+…
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
     // Only stub POST requests with a body equal to "user=foo&password=bar"
     NSData* body = request.OHHTTPStubs_HTTPBody;
@@ -46,7 +46,12 @@ Here is an example (in ObjC, but you could easily translate it to Swift) on how 
 #### 1. Create a new `AFHTTPRequestSerializer` subclass
 
 ```objc
+// .h
+extern NSString* const NSURLRequestParametersMetadataKey;
 @interface AnnotatedRequestSerializer : AFHTTPRequestSerializer @end
+
+// .m
+NSString* const NSURLRequestParametersMetadataKey = @"parameters";
 @implementation AnnotatedRequestSerializer
 - (NSMutableURLRequest *)requestWithMethod:(NSString *)method
                                  URLString:(NSString *)URLString
@@ -54,8 +59,8 @@ Here is an example (in ObjC, but you could easily translate it to Swift) on how 
                                      error:(NSError * __autoreleasing *)error
 {
     NSMutableURLRequest* req = [super requestWithMethod:method URLString:URLString parameters:parameters error:error];
-    [NSURLProtocol setProperty:parameters forKey:@"parameters" inRequest:req];
-    [NSURLProtocol setProperty:req.HTTPBody forKey:@"HTTPBody" inRequest:req];
+    [NSURLProtocol setProperty:parameters forKey:NSURLRequestParametersMetadataKey inRequest:req];
+    // And why not any other meta-data you would want to compute and auto-add
     return req;
 }
 @end
@@ -82,7 +87,9 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 
 ```objc
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
-    NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
+    NSDictionary* requestParams = [NSURLProtocol propertyForKey:NSURLRequestParametersMetadataKey inRequest:request];
+    // Here you can also retrieve any other meta-data that you'd have added in your implementation in step 1
+    // (in case you decided to write some code to add other custom meta-data automatically to all AFN requests)
 
     // Only stub POST requests to "/login" with "user" = "foo" & "password" = "bar"
     return [request.HTTPMethod isEqualToString:@"POST"]
