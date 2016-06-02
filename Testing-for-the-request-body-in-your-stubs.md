@@ -15,6 +15,8 @@ This property is provided as an extension/category on the `NSURLRequest` class w
 ### Example
 
 ```objc
+#import <OHHTTPStubs/NSURLRequest+HTTPBodyTesting.h>
+// …
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
     // Only stub POST requests with a body equal to "user=foo&password=bar"
     NSData* body = request.OHHTTPStubs_HTTPBody;
