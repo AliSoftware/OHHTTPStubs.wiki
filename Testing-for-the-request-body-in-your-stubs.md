@@ -6,17 +6,38 @@ Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStu
 
 ## The workaround
 
-A nice workaround is to use `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate arbitrary key/value pairs to your `NSURLRequests` that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
+Since version 5.1.0 and thanks to [the PR #166](https://github.com/AliSoftware/OHHTTPStubs/pull/166) submitted by [@felixLam](https://github.com/felixLam) and [@shagedorn](https://github.com/shagedorn), you can now check the property `OHHTTPStubs_HTTPBody` instead when you need to test for the `HTTPBody`.
 
-Thus you can easily use this method to store the request body, or the parameters dictionary used to build the query part of your `GET` URLs or the body of your `POST` request, or the `RPC` method that your request intends to call, or whatnot, alongside your request. And use it to conditionally stub your requests then.
+This property is provided as an extension/category on the `NSURLRequest` class which contains a copy of the `HTTPBody` but which, contrary to the `HTTPBody` property, isn't reset to `nil` by iOS by the time you test the `NSURLRequest` in your stubs. This way you can now check the content of that `NSData` and return different stubs depending on them too.
 
-## Example using AFNetworking 2.0+
+### Example
+
+```objc
+[OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
+    // Only stub POST requests with a body equal to "user=foo&password=bar"
+    NSData* body = request.OHHTTPStubs_HTTPBody;
+    NSString* bodyString = [[NSString alloc] initWithData:body encoding:NSUTF8StringEncoding];
+
+    return [request.HTTPMethod isEqualToString:@"POST"]
+        && [bodyString isEqualToString:@"user=foo&password=bar"];
+} withStubResponse:^OHHTTPStubsResponse *(NSURLRequest *request) {
+    return [OHHTTPStubsResponse responseWithData:validLoginResponseData statusCode:200 headers:headers];
+}].name = @"login";
+```
+
+## Alternative: Storing other requests meta-data to write easier tests
+
+A nice other trick which is interesting to know is the existence of `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate _arbitrary_ key/value pairs to your `NSURLRequests`, that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
+
+Thus you can easily use this method to store any meta data you want to associate with your request, like the parameters dictionary used to build the query part of your `GET` URLs, or the `RPC` method that your request intends to call, etc. This will then allow you to use those meta-data to conditionally stub your requests with easier conditional checks (like retrieve the RPC method you previously associated with that `NSURLRequest` in your `OHHTTPStubs` test block and check on it to decide which stub to return, for example).
+
+### Example using AFNetworking 2.0+
 
 If you are using `AFNetworking` 2.0+ to build your request, you can provide a custom `AFHTTPRequestSerializer` class to associate some properties to your requests when building them.
 
-Here is an example on how to do that to automatically associate the parameters and body to each request build using the RequestSerializer.
+Here is an example (in ObjC, but you could easily translate it to Swift) on how to do that to automatically associate the parameters and body to each request build using the RequestSerializer.
 
-### 1. Create a new `AFHTTPRequestSerializer` subclass
+#### 1. Create a new `AFHTTPRequestSerializer` subclass
 
 ```objc
 @interface AnnotatedRequestSerializer : AFHTTPRequestSerializer @end
@@ -34,14 +55,14 @@ Here is an example on how to do that to automatically associate the parameters a
 @end
 ```
 
-### 2. Use it with your `AFHTTPSessionManager`
+#### 2. Use it with your `AFHTTPSessionManager`
 
 ```objc
 sessionMgr = [[AFHTTPSessionManager alloc] initWithBaseURL:… sessionConfiguration:…];
 sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 ```
 
-### 3. Send your request as usual
+#### 3. Send your request as usual
 
 ```objc
 [sessionMgr POST:@"/login"
@@ -51,14 +72,11 @@ sessionMgr.requestSerializer = [AnnotatedRequestSerializer serializer];
 ];
 ```
 
-### 4. Write your stubs
+#### 4. Write your stubs
 
 ```objc
 [OHHTTPStubs stubRequestsPassingTest:^BOOL(NSURLRequest *request) {
     NSDictionary* requestParams = [NSURLProtocol propertyForKey:@"parameters" inRequest:request];
-    // You could also query the request body if needed using the associated property too:
-    // NSData* requestBody = [NSURLProtocol propertyForKey:@"HTTPBody" inRequest:request];
-    // NSString* bodyString = [[NSString alloc] initWithData:requestBody encoding:NSUTF8StringEncoding];
 
     // Only stub POST requests to "/login" with "user" = "foo" & "password" = "bar"
     return [request.HTTPMethod isEqualToString:@"POST"]
