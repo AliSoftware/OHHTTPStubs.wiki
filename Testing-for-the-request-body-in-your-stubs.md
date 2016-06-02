@@ -25,9 +25,11 @@ This property is provided as an extension/category on the `NSURLRequest` class w
 }].name = @"login";
 ```
 
-## Alternative: Storing other requests meta-data to write easier tests
+---
 
-A nice other trick which is interesting to know is the existence of `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate _arbitrary_ key/value pairs to your `NSURLRequests`, that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
+## Storing requests meta-data to write easier tests
+
+Another nice trick to know is the existence of `[NSURLProtocol setProperty:forKey:inRequest:]`, which allows you to associate _arbitrary_ key/value pairs to your `NSURLRequests`, that you can later query using `[NSURLProtocol propertyForKey:inRequest:]`.
 
 Thus you can easily use this method to store any meta data you want to associate with your request, like the parameters dictionary used to build the query part of your `GET` URLs, or the `RPC` method that your request intends to call, etc. This will then allow you to use those meta-data to conditionally stub your requests with easier conditional checks (like retrieve the RPC method you previously associated with that `NSURLRequest` in your `OHHTTPStubs` test block and check on it to decide which stub to return, for example).
 
