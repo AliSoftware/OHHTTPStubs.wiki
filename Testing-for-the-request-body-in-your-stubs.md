@@ -10,6 +10,8 @@ Since version 5.1.0 and thanks to [the PR #166](https://github.com/AliSoftware/O
 
 This property is provided as an extension/category on the `NSURLRequest` class which contains a copy of the `HTTPBody` but which, contrary to the `HTTPBody` property, isn't reset to `nil` by iOS by the time you test the `NSURLRequest` in your stubs. This way you can now check the content of that `NSData` and return different stubs depending on them too.
 
+⚠️ If you want to be able to access this property, don't forget to `#import <OHHTTPStubs/NSURLRequest+HTTPBodyTesting.h>` though :wink:
+
 ### Example
 
 ```objc
