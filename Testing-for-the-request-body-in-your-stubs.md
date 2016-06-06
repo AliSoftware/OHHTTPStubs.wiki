@@ -30,6 +30,7 @@ This property is provided as an extension/category on the `NSURLRequest` class w
 ```
 
 _Note: One known issue is that if you set the `HTTPBody` and later reset it to `nil` (for whatever reason), OHHTTPStubs_HTTPBody will still return the last non-nil value._
+
 ---
 
 ## Storing requests meta-data to write easier tests
