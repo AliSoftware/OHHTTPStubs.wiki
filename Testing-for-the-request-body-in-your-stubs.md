@@ -29,7 +29,7 @@ This property is provided as an extension/category on the `NSURLRequest` class w
 }].name = @"login";
 ```
 
-_Note: One known issue is that if you set the `HTTPBody` and later reset it to `nil` (for whatever reason), OHHTTPStubs_HTTPBody will still return the last non-nil value._
+_Note: One known limitation to this workaround is that if you set the `HTTPBody` and later reset it to `nil` (for whatever reason), `OHHTTPStubs_HTTPBody` will still return the last non-nil value. That is a case that is generally very rare, though._
 
 ---
 
