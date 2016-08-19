@@ -10,6 +10,8 @@ For example, **this won't work**, because `sendAsynchronousRequest:queue:complet
 
 So your test framework will see that the test didn't trigger any assertion failure and will mark the test as succeeded, even if the `completionHandler` block is called later and trigger a (late) assertion failure because `data` is `nil`, but it would be too late.
 
+<details open>
+<summary>Objective-C</summary>
 ```objc
 - (void)testFoo
 {
@@ -24,6 +26,7 @@ So your test framework will see that the test didn't trigger any assertion failu
   // The rest of the code below will continue to execute without waiting for the request to have its response
 }
 ```
+</details>
 
 ## The solution: use `XCTestExpectation`
 
@@ -37,8 +40,8 @@ The idea behind this is to:
 
 Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait for all previously-declared expectations to be fulfilled, or for the timeout to be reached, and call the block passed to its `handler:` parameter (if one has been provided). It will also automatically fail if there was some expectations left unfulfilled when the timeout was reached.
 
-#### Objective-C
-
+<details>
+<summary>Objective-C</summary>
 ```objc
 - (void)testFoo
 {
@@ -61,9 +64,10 @@ Then, as its name states, `waitForExpectationsWithTimeout:handler:` will wait fo
   }];
 }
 ```
+</details>
 
-#### Swift
-
+<details open>
+<summary>Swift</summary>
 ```swift
 func testFoo() {
   let request = NSURLRequest(...)
@@ -82,6 +86,7 @@ func testFoo() {
   }
 }
 ```
+</details>
 
 ## Common errors when not handling async tests properly
 
