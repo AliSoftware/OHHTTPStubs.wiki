@@ -74,7 +74,6 @@ This is useful if you have added all your fixtures (stubbed responses for your U
 
 ```swift
 // Swift
-// Note: Here we introduce the use of the shorthand parameter $0 for the first closure
 stub(isHost("mywebservice.com")) { request in
   // Stub it with our "wsresponse.json" stub file
   return OHHTTPStubsResponse(fileAtPath:OHPathForFile("wsresponse.json", self.dynamicType)!
@@ -106,7 +105,7 @@ _In the following example, in addition to using shorthand parameter `$0` in the 
 
 ```swift
 // Swift
-// Note: Here we introduce the anonymous parameter '_' in the second closure (as its NSURLRequest parameter is unused in our code)
+// Here we use the anonymous parameter '_' in the second closure (as its NSURLRequest parameter is unused in our code)
 stub(isHost("mywebservice.com")) { _ in
   let obj = ["key1":"value1", "key2":["value2A","value2B"]]
   return OHHTTPStubsResponse(JSONObject: obj, statusCode: 200, headers: nil)
