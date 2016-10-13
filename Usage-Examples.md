@@ -76,8 +76,11 @@ This is useful if you have added all your fixtures (stubbed responses for your U
 // Swift
 stub(isHost("mywebservice.com")) { request in
   // Stub it with our "wsresponse.json" stub file
-  return OHHTTPStubsResponse(fileAtPath:OHPathForFile("wsresponse.json", self.dynamicType)!
-    statusCode:200 headers:["Content-Type":@"application/json"])
+  return OHHTTPStubsResponse(
+    fileAtPath: OHPathForFile("wsresponse.json", self.dynamicType)!,
+    statusCode: 200,
+    headers: ["Content-Type":@"application/json"]
+  )
 }
 ```
 
