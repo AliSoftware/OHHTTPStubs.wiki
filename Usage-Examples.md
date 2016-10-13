@@ -78,7 +78,7 @@ stub(isHost("mywebservice.com")) { request in
   // Stub it with our "wsresponse.json" stub file
   return OHHTTPStubsResponse(fileAtPath:OHPathForFile("wsresponse.json", self.dynamicType)!
     statusCode:200 headers:["Content-Type":@"application/json"])
-}];
+}
 ```
 
 You may also put all your fixtures in a custom bundle (let's call it `Fixtures.bundle`) and then use the helper functions to get it: `OHPathForFileInBundle(@"wsresponse.json",OHResourceBundle(@"Fixtures", self.class))`.  
