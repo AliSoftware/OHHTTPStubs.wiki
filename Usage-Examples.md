@@ -77,12 +77,13 @@ This is useful if you have added all your fixtures (stubbed responses for your U
 stub(isHost("mywebservice.com")) { request in
   // Stub it with our "wsresponse.json" stub file
   return OHHTTPStubsResponse(
-    fileAtPath: OHPathForFile("wsresponse.json", self.dynamicType)!,
+    fileAtPath: OHPathForFile("wsresponse.json", type(of: self))!,
     statusCode: 200,
     headers: ["Content-Type":@"application/json"]
   )
 }
 ```
+_Note: In Swift 2, use `self.dynamicType` instead of the `type(of: self)` Swift 3 syntax._
 
 You may also put all your fixtures in a custom bundle (let's call it `Fixtures.bundle`) and then use the helper functions to get it: `OHPathForFileInBundle(@"wsresponse.json",OHResourceBundle(@"Fixtures", self.class))`.  
 
