@@ -1,7 +1,7 @@
 ### Help Topics
 
 * [[Usage Examples]]
-* [[More examples from other people, projects and gists|contributors_examples]]
+* [[More examples from other people, projects and gists|Contributors-Examples]]
 * [[OHHTTPStubs and asynchronous tests]]
 * [[Remove stubs after each test]]
 * [[A tricky case with Application Tests]] (Host Tests vs. Standalone Tests)
