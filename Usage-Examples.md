@@ -11,6 +11,7 @@
   * [Different responses for each call](#different-responses-for-each-call)
   * [Stack multiple stubs and remove installed stubs](#stack-multiple-stubs-and-remove-installed-stubs)
   * [Name your stubs and log their activation](#name-your-stubs-and-log-their-activation)
+  * [Contributors Examples](#contributors-examples)
 
 ---
 
@@ -320,3 +321,7 @@ OHHTTPStubs.onStubActivation() { request, stub in
   println("\(request.URL!) stubbed by \(stub.name).")
 }
 ```
+
+### Contributors Examples
+
+[[This page|Contributors-Examples]] lists other examples provided by contributors who use `OHHTTPStubs` for their projects to give you some idea of how you can use it in more interesting ways.
