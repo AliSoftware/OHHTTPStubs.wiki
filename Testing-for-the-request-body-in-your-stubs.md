@@ -6,7 +6,7 @@ Therefore, **you cannot directly test the `request.HTTPBody` in your `[OHHTTPStu
 
 ## The workaround
 
-Since version 5.1.0 and thanks to [the PR #166](https://github.com/AliSoftware/OHHTTPStubs/pull/166) submitted by [@felixLam](https://github.com/felixLam) and [@shagedorn](https://github.com/shagedorn), you can now check the property `OHHTTPStubs_HTTPBody` instead when you need to test for the `HTTPBody`.
+Since version 5.1.0 and thanks to [the PR #166](https://github.com/AliSoftware/OHHTTPStubs/pull/166) submitted by [@felixLam](https://github.com/felixLam) and [@shagedorn](https://github.com/shagedorn), you can now check the property `OHHTTPStubs_HTTPBody` (`ohhttpStubs_httpBody` in Swift) instead when you need to test for the `HTTPBody`.
 
 This property is provided as an extension/category on the `NSURLRequest` class which contains a copy of the `HTTPBody` but which, contrary to the `HTTPBody` property, isn't reset to `nil` by iOS by the time you test the `NSURLRequest` in your stubs. This way you can now check the content of that `NSData` and return different stubs depending on them too.
 
