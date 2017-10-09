@@ -80,7 +80,7 @@ stub(isHost("mywebservice.com")) { request in
   return OHHTTPStubsResponse(
     fileAtPath: OHPathForFile("wsresponse.json", type(of: self))!,
     statusCode: 200,
-    headers: ["Content-Type":@"application/json"]
+    headers: ["Content-Type":"application/json"]
   )
 }
 ```
@@ -124,7 +124,7 @@ stub(isHost("mywebservice.com")) { _ in
 You can simulate a slow network by setting the `requestTime` and/or `responseTime` properties of your `OHHTTPStubsResponse`.
 _This is useful to check that your user interface does not freeze when you have bad network conditions, and that you have all your activity indicators working while waiting for responses._
 
-You may use the commodity chainable setters `responseTime:` and `requestTime:responseTime:` to set those values and easily chain method calls, like we will do in the following examples:
+You may use the convenience chainable setters `responseTime:` and `requestTime:responseTime:` to set those values and easily chain method calls, like we will do in the following examples:
 
 ```objc
 // Objective-C
