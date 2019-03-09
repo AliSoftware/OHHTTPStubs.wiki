@@ -44,4 +44,8 @@ Run `carthage build --no-skip-current` to build the framework using Carthage
 
 ### Publish the zipped carthage Archive to GitHub Release
 
+> [EDIT] We generally don't do this step for now until Swift reaches ABI stability, because we can only expose a framework built with one given Swift compiler and can't content everybody, so for now with so many ABI-incompatible Swift versions in the wild, publishing a pre-compiled framework using one Swift version always upset half of users anyway, so better let everyone's Carthage built OHHTTPStubs from source.
+>
+> Hopefully with Swift 5 and ABI stability we'll start publishing pre-compiled frameworks for Carthage again.
+
 Use `carthage archive OHHTTPStubs` to create the archive, then attach it to the GitHub release
