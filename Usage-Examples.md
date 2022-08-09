@@ -240,15 +240,15 @@ stub(…) {
 
 ### Stack multiple stubs and remove installed stubs
 
-* You can call `stubRequestsPassingTest:withStubResponse:` multiple times. It will just add the stubs in an internal list of stubs.
+* You can call `stubRequestsPassingTest:withStubResponse:` (ObjC) or `stub(condition:)` (Swift) multiple times. It will just add the stubs in an internal list of stubs.
 
 _This may be useful to install different stubs in various places in your code, or to separate different stubbing conditions more easily. See the `OHHTTPStubsDemo` project for a typical example. This may also be used for a fallback stub, as the first stub being installed will only be called if every other stub fails._
 
 When a network request is performed by the system, the **stubs are tested in the reverse order that they have been added**, the last added stub having priority over the first added ones.
-The first stub that returns `YES` for the first parameter of `stubRequestsPassingTest:withStubResponse:` is then used to reply to the request.
+The first stub that returns `YES` for the first parameter of `stubRequestsPassingTest:withStubResponse:` (ObjC) / `true` for the `condition:` parameter of `stub(condition:)` (Swift) is then used to reply to the request.
 
 
-* You can then remove any given stub with the `removeStub:` method. This method takes as a parameter the `id<OHHTTPStubsDescriptor>` object returned by `stubRequestsPassingTest:withStubResponse:` (Note: this returned object is already retained by `OHHTTPStubs` while the stub is installed, **so you should keep it in a `weak` variable** so it is properly released from memory once removed).
+* You can then remove any given stub with the `removeStub:` method. This method takes as a parameter the `id<OHHTTPStubsDescriptor>` object returned by `stubRequestsPassingTest:withStubResponse:` / `stub(condition:)` (Note: this returned object is already retained by `OHHTTPStubs` while the stub is installed, **so you should keep it in a `weak` variable** so it is properly released from memory once removed).
 * You can also remove all stubs at once with the `removeAllStubs` method.
 
 This last one is useful when using `OHHTTPStubs` in your Unit Tests, to remove all installed stubs at the end of each of your test case to avoid stubs installed in one test case to be still installed for the next test case.
